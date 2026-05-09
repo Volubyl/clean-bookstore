@@ -8,9 +8,10 @@ Du `Pain et des livres` est une librairie coopérative fictive. Ce logiciel a po
 ## Envies avec ce projet
 
 - créer un POC de logiciel de gestion de librairie coopérative en respectant si possibles les principes de la clean architecture
-- faire en sorte que ce logiciel ne soit pas lié à une base de donnée particulière ou a un framework donné
+- faire en sorte que ce logiciel ne soit pas lié à une base de donnée particulière, a un framework donné  ou encore à un ORM donné et donc pas extension essayer qu'il soit possible de changer d'ORM, de DB ou de framework facilement
 - faire en sorte que l'on puisse intéragir de plusieures manières avec le logiciel (via l'interface graphique - la UI -, en CLI ou via une API)
 - essayer d'utiliser le minimum de librairies externes (framework, ORM, ...) et si c'est nécessaire utiliser les plus légères possibles en terme de poid mais aussi en terme de fonctionalité
+- d'essayer de construire le logiciel de manière itérative en gardant en tête le principe [you ain't gonna need it](https://fr.wikipedia.org/wiki/YAGNI)
 
 
 ## Ce qu'il me semble important de garder à l'esprit 
