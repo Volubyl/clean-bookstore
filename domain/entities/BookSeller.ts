@@ -1,0 +1,3 @@
+class BookSeller {
+    constructor() {}
+}
