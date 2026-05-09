@@ -1,4 +1,4 @@
-import { Book } from "../../domain/entities/Book";
+import { Book } from "@/domain/entities/Book";
 import { IStockManagerInterface } from "../../domain/entities/IStockManager";
 import { UseCase } from "./IUseCase";
 
