@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@libsql/client": "^0.17.3",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.21.0"
+  },
+
+  "scripts": {
+    "db:migrate:generate" : "drizzle-kit generate --config=src/infrastructure/database/config.ts",
+    "db:migrate:apply" : "drizzle-kit migrate --config=src/infrastructure/database/config.ts"
+  }
+  
+}
