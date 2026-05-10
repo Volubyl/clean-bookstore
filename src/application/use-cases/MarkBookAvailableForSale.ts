@@ -1,22 +1,22 @@
-import { Book } from "@/domain/entities/Book";
-import { IStockManagerInterface } from "../../domain/entities/IStockManager";
-import { UseCase } from "./IUseCase";
+import { NoBookFoundError } from "../errors/NoBookFoundError";
+import { IUseCase } from "./IUseCase";
+import { IMarkAvailableForSaleRequestInputBoundary as IMarkAvailableForSaleRequestInputBoundary } from "./boundaries/inputs/IMarkAvalableForSaleRequestInputBoundary";
+import { IBookRepository } from "@/domain/repositories/IBookRepository";
 
+export class MarkBookAvailableForSale implements IUseCase {
+  constructor(private bookRespository: IBookRepository) {}
 
-/**
- * Implémentation du cas d'usage : Un libraire  ou un comptable indique qu'un livre est disponible à la vente
- * Un libraire ou un comptable sont responsable de la gestion du stock
- * 
- * Pourquoi cela respecte le SRP : 
- * 
- * - car cette classe est responsable envers un et un seul type d'acteur les Gestionnaires de Stock
- */
+  async execute({
+    bookId,
+  }: IMarkAvailableForSaleRequestInputBoundary): Promise<void> {
+    const book = await this.bookRespository.findById(bookId);
 
-export class MarkBookAvailableForSale implements UseCase {
-
-    constructor (private book : Book,  private  stockManager : IStockManagerInterface) {}
-
-    execute(): void {
-        this.stockManager.markBookAvailableForSale(this.book)
+    if (!book) {
+      throw new NoBookFoundError(bookId);
     }
+
+    const updatedBook = book.markAsAvailableForSale();
+
+    await this.bookRespository.update(updatedBook);
+  }
 }

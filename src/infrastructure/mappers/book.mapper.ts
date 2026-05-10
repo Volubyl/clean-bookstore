@@ -9,6 +9,6 @@ export class BookMapper implements IMapper<Book> {
     };
   }
   toDomainObject(row: any): Book {
-    return new Book(row.name, row.isAvailableForSale);
+    return new Book(row.id, row.name, row.isAvailableForSale);
   }
 }

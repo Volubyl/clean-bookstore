@@ -1,5 +1,5 @@
-import { IRequest } from "./IRequest";
+import { IInputBoundary } from "./boundaries/inputs/IInputBoundary";
 
 export interface IUseCase {
-  execute(request: IRequest | void): Promise<void>;
+  execute(request: IInputBoundary | void): Promise<void | IInputBoundary>;
 }

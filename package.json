@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@libsql/client": "^0.17.3",
+    "@ngneat/falso": "^8.0.2",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2"
   },
@@ -21,6 +22,7 @@
   },
   "scripts": {
     "format": "npx prettier . --write",
+    "test": "node --import tsx --test tests/**/*.test.ts ",
     "db:migrate:generate": "drizzle-kit generate --config=src/infrastructure/database/config.ts",
     "db:migrate:apply": "drizzle-kit migrate --config=src/infrastructure/database/config.ts"
   }

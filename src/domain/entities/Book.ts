@@ -1,11 +1,42 @@
-export class Book {
-    constructor(private _name : string , private _isAvailableForSale : boolean){}
+import { BookAlreadyAvailableForSaleError } from "../errors/BookAlreadyAvailableForSaleError";
+import { IEntity } from "./IEntity";
 
-    public set isAvailableForSale(availableForSale : boolean) {
-        this._isAvailableForSale = availableForSale;
-    }
+export class Book implements IEntity {
+  constructor(
+    private _id: string,
+    private _name: string,
+    private _isAvailableForSale: boolean,
+  ) {}
 
-    public get isAvailableForSale() {
-        return this._isAvailableForSale
+  public get isAvailableForSale() {
+    return this._isAvailableForSale;
+  }
+
+  public set name(name: string) {
+    this._name = name;
+  }
+
+  public get name() {
+    return this._name;
+  }
+
+  public get id() {
+    return this._id;
+  }
+
+  public set id(id: string) {
+    this._id = id;
+  }
+
+  /**
+   * La notion de disponible à la vente est un "invariant" de la class Book.
+   * C'est à la class Book qui doit garantir si un livre est disponnible à la vente ou non
+   */
+
+  public markAsAvailableForSale() {
+    if (this.isAvailableForSale) {
+      throw new BookAlreadyAvailableForSaleError(this._id);
     }
+    return new Book(this.id, this.name, true);
+  }
 }
