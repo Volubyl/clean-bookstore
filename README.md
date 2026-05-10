@@ -4,28 +4,24 @@
 
 Du `Pain et des livres` est une librairie coopérative fictive. Ce logiciel a pour objectif d'aider les salarié.e.s de la coopérative dans leurs activité quotidienne.
 
-
-### Les use cases que je souhaite implémenter 
-
+### Les use cases que je souhaite implémenter
 
 1. Un libraire doit pouvoir indiquer de manière pérène qu'un livre est disponible à la vente
 2. Un libraire ou un comptable ou un client "normal" doit pouvoir connaître le prix de vente de son livre et les réductions éventuelles auxquelles iel a droit
 
-
-A noter que : 
+A noter que :
 
 - les comptables et les libraires sont tous et toutes responsable de la gestion du stock
 
 ## Envies avec ce projet
 
 - créer un POC de logiciel de gestion de librairie coopérative en respectant si possible les principes de la clean architecture
-- faire en sorte que ce logiciel ne soit pas lié à une base de données particulière, a un framework donné  ou encore à un ORM donné et donc, par extension, essayer qu'il soit possible de changer d'ORM, de DB ou de framework facilement
+- faire en sorte que ce logiciel ne soit pas lié à une base de données particulière, a un framework donné ou encore à un ORM donné et donc, par extension, essayer qu'il soit possible de changer d'ORM, de DB ou de framework facilement
 - faire en sorte que l'on puisse interagir de plusieurs manières avec le logiciel (via l'interface graphique - la UI -, en CLI ou via une API)
-Essayer d'utiliser le minimum de librairies externes (framework, ORM, ...) et si c'est nécessaire utiliser les plus légères possibles en termes de poids mais aussi en terme de fonctionnalité.
+  Essayer d'utiliser le minimum de librairies externes (framework, ORM, ...) et si c'est nécessaire utiliser les plus légères possibles en termes de poids mais aussi en terme de fonctionnalité.
 - d'essayer de construire le logiciel de manière itérative en gardant en tête le principe [you ain't gonna need it](https://fr.wikipedia.org/wiki/YAGNI)
 
-
-## Ce qu'il me semble important de garder à l'esprit 
+## Ce qu'il me semble important de garder à l'esprit
 
 ### Pourquoi la clean architecture ?
 
@@ -38,7 +34,6 @@ La clean architecture a principalement pour objectif de :
 
 Cette architecture permet aussi de remettre à plus tard certaines décisions architecturales sans arrêter le développement de la plateforme
 
-
 ### Définition d'un acteur
 
 Un des piliers de la clean architecture est le principe de `Single Responsability` (SRP). Que Robert C. Martin définit comme
@@ -49,24 +44,21 @@ En Clean Architecture, un acteur, est un ou un groupe de personnes morale ou phy
 
 ### Notion d'invariant
 
-En DDD, un `invariant`  sont ces règles qui doivent être maintenues à chaque fois que les données changent.
+En DDD, un `invariant` sont ces règles qui doivent être maintenues à chaque fois que les données changent.
 
 Si l'on prend le use case suivant :
 
->  Un libraire doit pouvoir indiqué de manière pérène qu'un livre est disponible à la vente
+> Un libraire doit pouvoir indiqué de manière pérène qu'un livre est disponible à la vente
 
 La notion de disponibilité d'un livre à la vente est un invariant de la classe `Book` (qui est l'entité qui représente dans le logiciel un livre). Il sera donc de la responsabilité de `Book` de vérifier si il est disponible à la vente ou pas.
 
-
-
-
-###  Une architecture en couche
+### Une architecture en couche
 
 #### Couche Infrastructue
 
 Cette couche agit comme une bibliothèque de soutien pour toutes les autres couches. Elle fournit la communication entre les couches, implémente la persistance des objets métier, contient les bibliothèques auxiliaires de la couche d’interface utilisateur, etc
 
-#### Couche  Application
+#### Couche Application
 
 C’est une couche fine qui coordonne l’activité de l’application. Elle ne contient pas de logique métier. Elle ne recèle pas l’état des objets métier, mais elle peut détenir l’état de la progression d’une tâche applicative.
 
@@ -82,15 +74,13 @@ Le use-case :
 - applique les règles métier
 - manipule les objets métier
 
-
 #### Couche Domaine
 
 La couche "Domaien" contient toutes les règles métiers qui doivent être appliquées quel que soit le contexte où elles seront utilisées. C'est aussi elle qui défini les besoins (le plus souvent en définissant des interfaces) que les autres couchent viendront implémentées.
 
 Cette couche contient les informations sur le domaine. C’est le cœur du logiciel métier. L’état des objets métier est renfermé ici. La persistance des objets métier et peut-être aussi leur état est délégué à la couche infrastructure.
 
-
-##### Principes d'intteraction entre les couches 
+##### Principes d'intteraction entre les couches
 
 ```mermaid id="d08l0k"
 flowchart TD
@@ -127,11 +117,10 @@ flowchart TD
     REPOIMPL -->|Appels HTTP / SDK| API
 ```
 
-
 ## Journal de bord
 
 08/05 - Implémentation du premier use case Un libraire doit pouvoir indiqué de manière pérène qu'un livre est disponible à la vente
 
 ## Mes sources
 
-1. Domain Driven Design Quickly. Disponnible en PDF  [ici](http://seedstack.org/pdf/DDDViteFait.pdf)
+1. Domain Driven Design Quickly. Disponnible en PDF [ici](http://seedstack.org/pdf/DDDViteFait.pdf)
