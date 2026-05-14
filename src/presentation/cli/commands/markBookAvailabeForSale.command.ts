@@ -13,7 +13,13 @@ export class MarkBookAvailableForSaleCliCommand {
       .description("Mark a book available for sell")
       .argument("bookId", "the book id")
       .action(async (str) => {
-        this.command.execute({ bookId: str });
+        try {
+          this.command.execute({ bookId: str });
+
+          console.log(`▶ 📚 Well done book with ${str} is now available`);
+        } catch (error) {
+          console.log(error);
+        }
       });
   }
 }

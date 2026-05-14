@@ -1,15 +1,20 @@
 import { BookAlreadyAvailableForSaleError } from "../errors/BookAlreadyAvailableForSaleError";
+import { CanNotCreateBookError } from "../errors/CanNotCreateBookError";
 import { IEntity } from "./IEntity";
 
 export class Book implements IEntity {
   constructor(
     private _id: string,
     private _name: string,
-    private _isAvailableForSale: boolean,
+    private _isAvailableForSale: boolean = false,
   ) {}
 
   public get isAvailableForSale() {
     return this._isAvailableForSale;
+  }
+
+  public set isAvailableForSale(isAvailableForSale: boolean) {
+    this._isAvailableForSale = isAvailableForSale;
   }
 
   public set name(name: string) {
@@ -26,6 +31,14 @@ export class Book implements IEntity {
 
   public set id(id: string) {
     this._id = id;
+  }
+
+  public isRegistrable() {
+    const result = this.id && this.name;
+
+    if (!result) {
+      throw new CanNotCreateBookError();
+    }
   }
 
   /**

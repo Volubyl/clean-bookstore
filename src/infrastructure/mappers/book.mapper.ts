@@ -4,6 +4,7 @@ import { IMapper } from "./IMapper";
 export class BookMapper implements IMapper<Book> {
   toPersistance(entity: Book): any {
     return {
+      id: entity.id,
       name: entity.name,
       isAvailableForSale: entity.isAvailableForSale,
     };
