@@ -6,12 +6,38 @@ Du `Pain et des livres` est une librairie coopérative fictive. Ce logiciel a po
 
 ### Les use cases que je souhaite implémenter
 
-1. Un libraire doit pouvoir indiquer de manière pérène qu'un livre est disponible à la vente
-2. Un libraire ou un comptable ou un client "normal" doit pouvoir connaître le prix de vente de son livre et les réductions éventuelles auxquelles iel a droit
+1. Un libraire doit pouvoir enregistrer un livre
+2. Un libraire doit pouvoir indiquer qu'un livre est disponible à la vente
+3. Un libraire ou un comptable ou un client "normal" doit pouvoir connaître le prix de vente de son livre et les réductions éventuelles auxquelles iel a droit
 
-A noter que :
+### Vocabulaire métier (français - anglais)
 
-- les comptables et les libraires sont tous et toutes responsable de la gestion du stock
+| En français | En anglais |
+| ----------- | ---------- |
+| Libraire    | Bookseller |
+| Livre       | Book       |
+
+### Modélisation du domaine
+
+#### Légende
+
+```mermaid
+erDiagram
+A 1 to zero or more B: one_to_zero
+
+A 1 to 1 B: one_to_one
+```
+
+### Schéma
+
+```mermaid
+
+erDiagram
+    Bookseller 1 to zero or more Books: register
+    Bookseller 1 to zero or more Books: makeAvailabe
+
+
+```
 
 ## Envies avec ce projet
 
