@@ -17,11 +17,11 @@ export class Book implements IEntity {
     this._isAvailableForSale = isAvailableForSale;
   }
 
-  public set name(name: string) {
+  public set title(name: string) {
     this._name = name;
   }
 
-  public get name() {
+  public get title() {
     return this._name;
   }
 
@@ -34,7 +34,7 @@ export class Book implements IEntity {
   }
 
   public isRegistrable() {
-    const result = this.id && this.name;
+    const result = this.id && this.title;
 
     if (!result) {
       throw new CanNotCreateBookError();
@@ -50,6 +50,6 @@ export class Book implements IEntity {
     if (this.isAvailableForSale) {
       throw new BookAlreadyAvailableForSaleError(this._id);
     }
-    return new Book(this.id, this.name, true);
+    return new Book(this.id, this.title, true);
   }
 }

@@ -5,7 +5,7 @@ export class BookMapper implements IMapper<Book> {
   toPersistance(entity: Book): any {
     return {
       id: entity.id,
-      name: entity.name,
+      name: entity.title,
       isAvailableForSale: entity.isAvailableForSale,
     };
   }
