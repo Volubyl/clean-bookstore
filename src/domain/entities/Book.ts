@@ -5,7 +5,7 @@ import { IEntity } from "./IEntity";
 export class Book implements IEntity {
   constructor(
     private _id: string,
-    private _name: string,
+    private _title: string,
     private _isAvailableForSale: boolean = false,
   ) {}
 
@@ -17,12 +17,12 @@ export class Book implements IEntity {
     this._isAvailableForSale = isAvailableForSale;
   }
 
-  public set title(name: string) {
-    this._name = name;
+  public set title(title: string) {
+    this._title = title;
   }
 
   public get title() {
-    return this._name;
+    return this._title;
   }
 
   public get id() {

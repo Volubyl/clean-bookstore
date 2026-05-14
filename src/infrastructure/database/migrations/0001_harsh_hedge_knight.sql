@@ -1,0 +1,1 @@
+ALTER TABLE `books` ADD `title` text NOT NULL;

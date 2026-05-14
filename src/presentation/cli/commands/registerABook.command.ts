@@ -14,7 +14,7 @@ export class RegisterABookCliCommand {
       .argument("name", "the book name")
       .action(async (name) => {
         try {
-          this.command.execute({ name });
+          this.command.execute({ title: name });
           console.log(`▶ 📚 Well done ${name} has been successfuly registered`);
         } catch (error) {
           console.log(error);

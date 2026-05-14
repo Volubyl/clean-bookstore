@@ -6,7 +6,10 @@ import { IBookRepository } from "@/domain/repositories/IBookRepository";
 export class RegisterABook implements IUseCase {
   constructor(private bookRespository: IBookRepository) {}
 
-  async execute({ bookId, name }: ICreateABookInputBoundary): Promise<void> {
+  async execute({
+    bookId,
+    title: name,
+  }: ICreateABookInputBoundary): Promise<void> {
     const id = bookId || crypto.randomUUID();
 
     const newBook = new Book(id, name, false);

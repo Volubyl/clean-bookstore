@@ -14,7 +14,7 @@ describe("Register a book", () => {
     assert.doesNotReject(
       async () =>
         await new RegisterABook(bookRepo).execute({
-          name: title,
+          title: title,
         }),
     );
   });
@@ -25,7 +25,7 @@ describe("Register a book", () => {
     assert.rejects(
       async () =>
         await new RegisterABook(bookRepo).execute({
-          name: "",
+          title: "",
         }),
       CanNotCreateBookError,
     );
