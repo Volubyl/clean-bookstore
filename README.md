@@ -39,6 +39,98 @@ erDiagram
 
 ```
 
+## A propos de l'implémentation
+
+### Le système de couche
+
+J'ai fais le choix de diviser le logiciel en 4 couches, les voici en partant de l'extérieur vers l'intérieur
+
+```
+            ┌────────────────────────────────┐
+            │           Présentation         │
+            │  ┌──────────────────────────┐  │
+            │  │         Infrastructure   │  │
+            │  │  ┌────────────────────┐  │  │
+            │  │  │      Application   │  │  │
+Flux des données  │  ┌─────────────┐   │  │  │
+         ───┼──┼──┼──┼─► Domain    │   │  │  │
+            │  │  │  └─────────────┘   │  │  │
+            │  │  └────────────────────┘  │  │
+            │  │                          │  │
+            │  └──────────────────────────┘  │
+            │                                │
+            └────────────────────────────────┘
+```
+
+#### Couche "Présentation"
+
+La couche "présentation" se compose d'une série d'adaptateurs qui convertissent les données du format le mieux adapté aux use case et aux entités vers le format le mieux adapté aux composants externes, tels que la base de données ou le Web. Par exemple, cette couche englobe l'ensemble de l'architecture MVC d'une interface utilisateur graphique.
+
+Dans ce logicel, c'est elle qui contiendra le code spécifique pour faire fonctionnr l'API ou le CLI
+
+#### Couche Infrastructue
+
+Cette couche agit comme une bibliothèque de soutien pour toutes les autres couches. Elle fournit la communication entre les couches, implémente la persistance des objets métier, contient les bibliothèques auxiliaires de la couche d’interface utilisateur, etc
+
+#### Couche Application
+
+C’est une couche fine qui coordonne l’activité de l’application. Elle ne contient pas de logique métier. Elle ne recèle pas l’état des objets métier, mais elle peut détenir l’état de la progression d’une tâche applicative.
+
+- contient les règles métiers de l'application
+- contient les `use cases`
+- contient les abstractions (les `Ports`) qui permettent de communiquer avec la couche infrastructure
+
+Un `Use Case` est ne opération au sein du projet qui va modifier l'état d'un logiciel (le "state" du logiciel)
+
+Le use-case :
+
+- orchestre le métier
+- applique les règles métier
+- manipule les objets métier
+
+#### Couche Domaine
+
+La couche "Domaien" contient toutes les règles métiers qui doivent être appliquées quel que soit le contexte où elles seront utilisées. C'est aussi elle qui défini les besoins (le plus souvent en définissant des interfaces) que les autres couchent viendront implémentées.
+
+Cette couche contient les informations sur le domaine. C’est le cœur du logiciel métier. L’état des objets métier est renfermé ici. La persistance des objets métier et peut-être aussi leur état est délégué à la couche infrastructure.
+
+#### Comment les couches intérragissent entre elles ?
+
+```mermaid id="d08l0k"
+flowchart TD
+
+    subgraph PRESENTATION ["🟦 Presentation Layer"]
+        UI[Controllers / REST / UI]
+    end
+
+    subgraph APPLICATION ["🟨 Application Layer"]
+        UC[Use Cases]
+    end
+
+    subgraph DOMAIN ["🟩 Domain Layer"]
+        ENT[Entities / Business Rules]
+        REPO[Repository Interfaces]
+    end
+
+    subgraph INFRA ["🟥 Infrastructure Layer"]
+        DB[(Database)]
+        API[External APIs]
+        REPOIMPL[Repository Implementations]
+    end
+
+    UI -->|Déclenche un cas d’usage| UC
+
+    UC -->|Applique les règles métier| ENT
+
+    UC -->|Utilise des abstractions| REPO
+
+    REPOIMPL -.->|Implémente| REPO
+
+    REPOIMPL -->|Lit / Écrit| DB
+
+    REPOIMPL -->|Appels HTTP / SDK| API
+```
+
 ## Envies avec ce projet
 
 - créer un POC de logiciel de gestion de librairie coopérative en respectant si possible les principes de la clean architecture
@@ -78,84 +170,23 @@ Si l'on prend le use case suivant :
 
 La notion de disponibilité d'un livre à la vente est un invariant de la classe `Book` (qui est l'entité qui représente dans le logiciel un livre). Il sera donc de la responsabilité de `Book` de vérifier si il est disponible à la vente ou pas.
 
-### Une architecture en couche
+## Les complexité que je ressens
 
-#### Couche Infrastructue
+### De la difficulté à nommer les choses
 
-Cette couche agit comme une bibliothèque de soutien pour toutes les autres couches. Elle fournit la communication entre les couches, implémente la persistance des objets métier, contient les bibliothèques auxiliaires de la couche d’interface utilisateur, etc
+Pour prendre un exemple concrèt, c'est difficile pour moi de savoir comment nommer les dossiers représentant les différentes couches métier. Comparer les articles de blog, les livres, et d'autres sources ne rendent pas la chose plus aisée.
 
-#### Couche Application
+La notion d'"application" ce terme est très polysémique :
 
-C’est une couche fine qui coordonne l’activité de l’application. Elle ne contient pas de logique métier. Elle ne recèle pas l’état des objets métier, mais elle peut détenir l’état de la progression d’une tâche applicative.
+- dans certains logiciels cela peut représenter le point d'entrée du logiciel ou le repertoire contenant tout le code
+- en clean architecture ça sera plus l'endroit du code où l'on placera les règles métiers du logiciel
+- dans certains cas application est le mot choisi pour traduire le concept de logiciel
 
-- contient les règles métiers de l'application
-- contient les `use cases`
-- contient les abstractions (les `Ports`) qui permettent de communiquer avec la couche infrastructure
+Je pensais trouver dans le livre [implementing clean architecture](https://cleanarchitecture.io/) ou dans [clean architecture : A Craftsman's Guide to Software Structure and Design](https://www.fnac.com/livre-numerique/a19431559/Robert-Martin-Clean-Architecture).
 
-Un `Use Case` est ne opération au sein du projet qui va modifier l'état d'un logiciel (le "state" du logiciel)
+Malheureusement pas vraiment ...
 
-Le use-case :
-
-- orchestre le métier
-- applique les règles métier
-- manipule les objets métier
-
-#### Couche Domaine
-
-La couche "Domaien" contient toutes les règles métiers qui doivent être appliquées quel que soit le contexte où elles seront utilisées. C'est aussi elle qui défini les besoins (le plus souvent en définissant des interfaces) que les autres couchent viendront implémentées.
-
-Cette couche contient les informations sur le domaine. C’est le cœur du logiciel métier. L’état des objets métier est renfermé ici. La persistance des objets métier et peut-être aussi leur état est délégué à la couche infrastructure.
-
-#### Couche Domaine
-
-La couche "Domaien" contient toutes les règles métiers qui doivent être appliquées quel que soit le contexte où elles seront utilisées. C'est aussi elle qui défini les besoins (le plus souvent en définissant des interfaces) que les autres couchent viendront implémentées.
-
-Cette couche contient les informations sur le domaine. C’est le cœur du logiciel métier. L’état des objets métier est renfermé ici. La persistance des objets métier et peut-être aussi leur état est délégué à la couche infrastructure.
-
-#### Couche "Présentation"
-
-La couche "présentation" se compose d'une série d'adaptateurs qui convertissent les données du format le mieux adapté aux use case et aux entités vers le format le mieux adapté aux composants externes, tels que la base de données ou le Web. Par exemple, cette couche englobe l'ensemble de l'architecture MVC d'une interface utilisateur graphique.
-
-##### Principes d'intteraction entre les couches
-
-```mermaid id="d08l0k"
-flowchart TD
-
-    subgraph PRESENTATION ["🟦 Presentation Layer"]
-        UI[Controllers / REST / UI]
-    end
-
-    subgraph APPLICATION ["🟨 Application Layer"]
-        UC[Use Cases]
-    end
-
-    subgraph DOMAIN ["🟩 Domain Layer"]
-        ENT[Entities / Business Rules]
-        REPO[Repository Interfaces]
-    end
-
-    subgraph INFRA ["🟥 Infrastructure Layer"]
-        DB[(Database)]
-        API[External APIs]
-        REPOIMPL[Repository Implementations]
-    end
-
-    UI -->|Déclenche un cas d’usage| UC
-
-    UC -->|Applique les règles métier| ENT
-
-    UC -->|Utilise des abstractions| REPO
-
-    REPOIMPL -.->|Implémente| REPO
-
-    REPOIMPL -->|Lit / Écrit| DB
-
-    REPOIMPL -->|Appels HTTP / SDK| API
-```
-
-## Journal de bord
-
-08/05 - Implémentation du premier use case Un libraire doit pouvoir indiqué de manière pérène qu'un livre est disponible à la vente
+Je pense dès lors que, comme l'indique, [cet article : "Application / Domain / Infrastructure : des mots de la Layered Hexagonal Clean Architecture ?"](https://blog.octo.com/application-domain-infrastructure-des-mots-de-la-layered-hexagonal-clean-architecture) l'important c'est plus de définir le rôle de chaque couche que le nom qu'on lui donnera
 
 ## Mes sources
 
