@@ -80,6 +80,16 @@ La couche "Domaien" contient toutes les règles métiers qui doivent être appli
 
 Cette couche contient les informations sur le domaine. C’est le cœur du logiciel métier. L’état des objets métier est renfermé ici. La persistance des objets métier et peut-être aussi leur état est délégué à la couche infrastructure.
 
+#### Couche Domaine
+
+La couche "Domaien" contient toutes les règles métiers qui doivent être appliquées quel que soit le contexte où elles seront utilisées. C'est aussi elle qui défini les besoins (le plus souvent en définissant des interfaces) que les autres couchent viendront implémentées.
+
+Cette couche contient les informations sur le domaine. C’est le cœur du logiciel métier. L’état des objets métier est renfermé ici. La persistance des objets métier et peut-être aussi leur état est délégué à la couche infrastructure.
+
+#### Couche "Présentation"
+
+La couche "présentation" se compose d'une série d'adaptateurs qui convertissent les données du format le mieux adapté aux use case et aux entités vers le format le mieux adapté aux composants externes, tels que la base de données ou le Web. Par exemple, cette couche englobe l'ensemble de l'architecture MVC d'une interface utilisateur graphique.
+
 ##### Principes d'intteraction entre les couches
 
 ```mermaid id="d08l0k"
@@ -124,3 +134,4 @@ flowchart TD
 ## Mes sources
 
 1. Domain Driven Design Quickly. Disponnible en PDF [ici](http://seedstack.org/pdf/DDDViteFait.pdf)
+2. L'article original de Robert C Martin à propos de la clean architecture disponnible en ligne [ici](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
