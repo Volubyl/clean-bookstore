@@ -1,7 +1,12 @@
 import { IEntity } from "../IEntity";
+import { User } from "../User";
 
 export class BookSeller implements IEntity {
-  constructor(private _id: string) {}
+  constructor(
+    private _id: string,
+    private _userId: string,
+    private _user?: User,
+  ) {}
 
   get id() {
     return this._id;
@@ -9,5 +14,13 @@ export class BookSeller implements IEntity {
 
   set id(id: string) {
     this._id = id;
+  }
+
+  get userId() {
+    return this._userId;
+  }
+
+  get user() {
+    return this._user;
   }
 }

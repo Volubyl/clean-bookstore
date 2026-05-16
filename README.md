@@ -34,7 +34,10 @@ A 1 to 1 B: one_to_one
 
 erDiagram
     Bookseller 1 to zero or more Books: register
-    Bookseller 1 to zero or more Books: makeAvailabe
+    Bookseller 1 to zero or more Books: make_available
+    Accountant 1 to zero or more Books: make_available
+    Users 1 to 1 Accountant : is_an
+    Users 1 to 1 Bookseller : is_an
 
 
 ```
