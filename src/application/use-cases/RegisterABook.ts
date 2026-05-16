@@ -1,18 +1,16 @@
 import { Book } from "@/domain/entities/Book";
-import { IUseCase } from "./IUseCase";
-import { ICreateABookInputBoundary } from "./boundaries/inputs/ICreateABookInputBoundary";
+import { CreateABookVO } from "./value-objects/inputs/CreateABookVO";
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
+import { IMarkBookAvailableForSaleBoundary } from "./boundaries/IRegisterABookBoundary";
 
-export class RegisterABook implements IUseCase {
+export class RegisterABook implements IMarkBookAvailableForSaleBoundary {
   constructor(private bookRespository: IBookRepository) {}
 
-  async execute({
-    bookId,
-    title: name,
-  }: ICreateABookInputBoundary): Promise<void> {
+  async execute(request: CreateABookVO): Promise<void> {
+    const { bookId, title } = request;
     const id = bookId || crypto.randomUUID();
 
-    const newBook = new Book(id, name, false);
+    const newBook = new Book(id, title, false);
 
     newBook.isRegistrable();
 

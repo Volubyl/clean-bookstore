@@ -1,14 +1,13 @@
 import { NoBookFoundError } from "../errors/NoBookFoundError";
-import { IUseCase } from "./IUseCase";
-import { IMarkAvailableForSaleRequestInputBoundary as IMarkAvailableForSaleRequestInputBoundary } from "./boundaries/inputs/IMarkAvalableForSaleRequestInputBoundary";
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
+import { MarkBookAvailableForSaleVO } from "./value-objects/inputs/MarkBookAvailableForSaleVO";
+import { IMarkBookAvailableForSaleBoundary } from "./boundaries/IRegisterABookBoundary";
 
-export class MarkBookAvailableForSale implements IUseCase {
+export class MarkBookAvailableForSale implements IMarkBookAvailableForSaleBoundary {
   constructor(private bookRespository: IBookRepository) {}
 
-  async execute({
-    bookId,
-  }: IMarkAvailableForSaleRequestInputBoundary): Promise<void> {
+  async execute(request: MarkBookAvailableForSaleVO): Promise<void> {
+    const { bookId } = request;
     const book = await this.bookRespository.findById(bookId);
 
     if (!book) {
