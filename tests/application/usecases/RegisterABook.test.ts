@@ -1,6 +1,6 @@
 import { it, describe } from "node:test";
 import assert from "node:assert";
-import { FakeBookRepository } from "../infrastructure/FakeBookRepository";
+import { FakeBookRepository } from "../infrastructure/repositories/FakeBookRepository";
 import { randBook } from "@ngneat/falso";
 import { RegisterABook } from "@/application/use-cases/RegisterABook";
 import { CanNotCreateBookError } from "@/domain/errors/CanNotCreateBookError";

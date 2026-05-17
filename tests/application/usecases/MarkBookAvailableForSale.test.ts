@@ -1,7 +1,7 @@
 import { it, describe } from "node:test";
 import assert from "node:assert";
 import { MarkBookAvailableForSale } from "../../../src/application/use-cases/MarkBookAvailableForSale";
-import { FakeBookRepository } from "../infrastructure/FakeBookRepository";
+import { FakeBookRepository } from "../infrastructure/repositories/FakeBookRepository";
 import { randBook, randUuid } from "@ngneat/falso";
 import { Book } from "@/domain/entities/Book";
 import { BookAlreadyAvailableForSaleError } from "@/domain/errors/BookAlreadyAvailableForSaleError";

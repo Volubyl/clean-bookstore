@@ -1,5 +1,5 @@
-import { MarkBookAvailableForSaleVO } from "../value-objects/inputs/MarkBookAvailableForSaleVO";
+import { CreateABookVO } from "../value-objects/inputs/CreateABookVO";
 
-export interface IMarkBookAvailableForSaleBoundary {
-  execute(request: MarkBookAvailableForSaleVO): Promise<void>;
+export interface IRegisterABookBoundary {
+  execute(request: CreateABookVO): Promise<void>;
 }

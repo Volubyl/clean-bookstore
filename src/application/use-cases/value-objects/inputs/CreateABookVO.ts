@@ -1,6 +1,3 @@
 export class CreateABookVO {
-  constructor(
-    public bookId: string,
-    public title: string,
-  ) {}
+  constructor(public title: string) {}
 }

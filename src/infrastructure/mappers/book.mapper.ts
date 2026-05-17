@@ -3,15 +3,17 @@ import { IMapper } from "./IMapper";
 import { bookTable } from "../database/schema/book.schema";
 import { InferInsertModel } from "drizzle-orm";
 
+type DBBoook = typeof bookTable.$inferInsert;
+
 export class BookMapper implements IMapper<Book> {
-  toPersistance(entity: Book): InferInsertModel<typeof bookTable> {
+  toPersistance(entity: Book): DBBoook {
     return {
       id: entity.id,
       title: entity.title,
       isAvailableForSale: entity.isAvailableForSale,
     };
   }
-  toDomainObject(row: InferInsertModel<typeof bookTable>): Book {
+  toDomainObject(row: DBBoook): Book {
     return new Book(
       row.id,
       row.title,
