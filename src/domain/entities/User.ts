@@ -2,7 +2,8 @@ import { InvalidEmailError } from "@/application/errors/InvalidEmailError";
 import { IEntity } from "./IEntity";
 
 export class User implements IEntity {
-  private emailRegex = /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/;
+  private emailRegex =
+    /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/i;
 
   constructor(
     protected _id: string,

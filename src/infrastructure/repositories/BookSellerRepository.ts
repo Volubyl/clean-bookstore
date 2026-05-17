@@ -7,6 +7,14 @@ import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositi
 
 export class BookSellerRepository implements IBookSellerRepository {
   constructor(private mapper: BookSellerMapper) {}
+  async findByUserId(id: string): Promise<void | BookSeller> {
+    const row = await client
+      .select()
+      .from(booksellerTable)
+      .where(eq(booksellerTable.userId, id))
+      .limit(1);
+    return this.mapper.toDomainObject(row[0]);
+  }
   async create(bookSeller: BookSeller): Promise<string> {
     await client
       .insert(booksellerTable)

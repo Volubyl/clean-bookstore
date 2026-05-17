@@ -4,6 +4,7 @@ import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositi
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
 import { UserDoesNotExistError } from "../errors/UserDoesNotExistError";
 import { BookSeller } from "@/domain/entities/actors/BookSeller";
+import { BookSellerAlreadyExistsError } from "../errors/BookSellerAlreadyExistsError";
 
 export class CreateBookSeller implements ICreateBookSellerBoundary {
   constructor(
@@ -17,6 +18,12 @@ export class CreateBookSeller implements ICreateBookSellerBoundary {
 
     if (!user) {
       throw new UserDoesNotExistError(email);
+    }
+
+    const existingBookSeller = await this.repository.findByUserId(user.id);
+
+    if (existingBookSeller) {
+      throw new BookSellerAlreadyExistsError(email);
     }
 
     const id = crypto.randomUUID();

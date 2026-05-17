@@ -10,6 +10,8 @@ import { CreateBookSellerVO } from "@/domain/value-objects/CreateBookSellerVO";
 import { UserDoesNotExistError } from "@/application/errors/UserDoesNotExistError";
 import { User } from "@/domain/entities/User";
 import { randEmail } from "@ngneat/falso";
+import { BookSeller } from "@/domain/entities/actors/BookSeller";
+import { BookSellerAlreadyExistsError } from "@/application/errors/BookSellerAlreadyExistsError";
 
 test("create a book seller", (t) => {
   let userRepository: IUserRepository;
@@ -26,6 +28,26 @@ test("create a book seller", (t) => {
       await useCase.execute(new CreateBookSellerVO(crypto.randomUUID()));
     }, UserDoesNotExistError);
   });
+
+  t.test(
+    "should not create a book seller -- bookseller already exists case",
+    () => {
+      const userId = crypto.randomUUID();
+      const email = randEmail();
+
+      userRepository.create(new User(userId, email, "super-secured-password"));
+      bookSellerRepository.create(new BookSeller(crypto.randomUUID(), userId));
+
+      const useCase = new CreateBookSeller(
+        bookSellerRepository,
+        userRepository,
+      );
+
+      assert.rejects(async () => {
+        await useCase.execute(new CreateBookSellerVO(email));
+      }, BookSellerAlreadyExistsError);
+    },
+  );
 
   t.test("should create a book seller", () => {
     const userId = crypto.randomUUID();
