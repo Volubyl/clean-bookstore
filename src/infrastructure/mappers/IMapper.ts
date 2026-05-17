@@ -1,6 +1,4 @@
-import { InferInsertModel } from "drizzle-orm";
-
-export interface IMapper<IEntity> {
-  toPersistance(entity: IEntity): InferInsertModel<any>;
-  toDomainObject(row: any): IEntity;
+export interface IMapper<Domain, DB> {
+  toPersistance(entity: Domain): DB;
+  toDomainObject(row: DB): Domain;
 }

@@ -15,6 +15,13 @@
       "when": 1778772121747,
       "tag": "0001_harsh_hedge_knight",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1779014682462,
+      "tag": "0002_fluffy_master_mold",
+      "breakpoints": true
     }
   ]
 }
