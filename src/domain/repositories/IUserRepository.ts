@@ -1,6 +1,5 @@
-import { Accountant } from "../entities/actors/Accountant";
-import { BookSeller } from "../entities/actors/BookSeller";
+import { UserVO } from "../value-objects/UserVO";
 
 export interface IUserRepository {
-  findById(id: string): Promise<Accountant | BookSeller | void>;
+  findByEmail(email: string): Promise<UserVO | void>;
 }

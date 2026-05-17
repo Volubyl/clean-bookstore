@@ -5,7 +5,7 @@ import { booksellerTable } from "./bookseller.schema";
 export const usersTable = sqliteTable("users", {
   id: text().primaryKey(),
   email: text().notNull().unique(),
-  password: text().notNull(),
+  hashedPassword: text().notNull(),
 });
 
 export const userRelations = relations(usersTable, ({ one }) => ({

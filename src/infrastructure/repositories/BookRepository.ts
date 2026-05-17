@@ -4,10 +4,10 @@ import client from "../database/client";
 import { bookTable } from "../database/schema/book.schema";
 import { eq } from "drizzle-orm";
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
-import { IMapper } from "../mappers/IMapper";
+import { BookMapper } from "../mappers/book.mapper";
 
 export class BookRepository implements IBookRepository {
-  constructor(private mapper: IMapper<Book>) {}
+  constructor(private mapper: BookMapper) {}
   async update(book: Book): Promise<void> {
     await client.update(bookTable).set(this.mapper.toPersistance(book));
   }

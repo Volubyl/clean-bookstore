@@ -1,11 +1,11 @@
+import { UserVO } from "@/domain/value-objects/UserVO";
 import { IEntity } from "../IEntity";
-import { User } from "../User";
 
 export class BookSeller implements IEntity {
   constructor(
     private _id: string,
     private _userId: string,
-    private _user?: User,
+    private _user?: UserVO,
   ) {}
 
   get id() {
