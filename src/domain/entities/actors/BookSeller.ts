@@ -5,7 +5,6 @@ export class BookSeller implements IEntity {
   constructor(
     private _id: string,
     private _userId: string,
-    private _user?: UserVO,
   ) {}
 
   get id() {
@@ -20,7 +19,7 @@ export class BookSeller implements IEntity {
     return this._userId;
   }
 
-  get user() {
-    return this._user;
+  set userId(userId: string) {
+    this._userId = userId;
   }
 }

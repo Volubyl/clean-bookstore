@@ -1,5 +1,6 @@
 import { BookSeller } from "../entities/actors/BookSeller";
 
 export interface IBookSellerRepository {
-  findById(id: string): Promise<BookSeller>;
+  findById(id: string): Promise<void | BookSeller>;
+  create(bookSeller: BookSeller): Promise<string>;
 }

@@ -7,7 +7,7 @@ import { User } from "@/domain/entities/User";
 
 export class UserMapper implements IMapper<
   UserVO,
-  Partial<typeof usersTable.$inferInsert>
+  typeof usersTable.$inferInsert
 > {
   toPersistance(entity: User): typeof usersTable.$inferInsert {
     return {

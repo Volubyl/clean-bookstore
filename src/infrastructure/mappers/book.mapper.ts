@@ -1,11 +1,10 @@
 import { Book } from "@/domain/entities/Book";
 import { IMapper } from "./IMapper";
 import { bookTable } from "../database/schema/book.schema";
-import { InferInsertModel } from "drizzle-orm";
 
 type DBBoook = typeof bookTable.$inferInsert;
 
-export class BookMapper implements IMapper<Book> {
+export class BookMapper implements IMapper<Book, DBBoook> {
   toPersistance(entity: Book): DBBoook {
     return {
       id: entity.id,
