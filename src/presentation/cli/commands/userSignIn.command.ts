@@ -15,7 +15,7 @@ export class UserSignInCLICommand {
       .argument("<password>", "your password")
       .action(async (email, password) => {
         try {
-          this.command.execute({ email, password });
+          await this.command.execute({ email, password });
           console.log(`▶ 👥  Welcome ! You're now registered with ${email}`);
         } catch (error) {
           console.log(error);

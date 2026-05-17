@@ -14,7 +14,7 @@ export class CreateBookSellerCLICommand {
       .argument("<book seller email>", "the book seller email")
       .action(async (email) => {
         try {
-          this.command.execute({ email });
+          await this.command.execute({ email });
           console.log(`▶ 👥 ${email} is now a book seller !`);
         } catch (error) {
           console.log(error);

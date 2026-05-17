@@ -14,7 +14,7 @@ export class MarkBookAvailableForSaleCliCommand {
       .argument("bookId", "the book id")
       .action(async (str) => {
         try {
-          this.command.execute({ bookId: str });
+          await this.command.execute({ bookId: str });
 
           console.log(`▶ 📚 Well done book with ${str} is now available`);
         } catch (error) {
