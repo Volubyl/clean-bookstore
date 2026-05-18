@@ -4,4 +4,5 @@ export const bookTable = sqliteTable("books", {
   id: text().primaryKey().notNull(),
   title: text().notNull(),
   isAvailableForSale: integer({ mode: "boolean" }).default(false),
+  excludingVATPrice: integer().notNull().default(0),
 });

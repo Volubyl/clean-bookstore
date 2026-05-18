@@ -1,3 +1,6 @@
 export class CreateABookVO {
-  constructor(public title: string) {}
+  constructor(
+    public title: string,
+    public excludingVATPrice: number,
+  ) {}
 }

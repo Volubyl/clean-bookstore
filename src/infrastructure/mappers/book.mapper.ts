@@ -10,12 +10,14 @@ export class BookMapper implements IMapper<Book, DBBoook> {
       id: entity.id,
       title: entity.title,
       isAvailableForSale: entity.isAvailableForSale,
+      excludingVATPrice: entity.taxExcludingVATPrice,
     };
   }
   toDomainObject(row: DBBoook): Book {
     return new Book(
       row.id,
       row.title,
+      row.excludingVATPrice as number,
       row.isAvailableForSale as undefined | boolean,
     );
   }

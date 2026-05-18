@@ -6,6 +6,7 @@ export class Book implements IEntity {
   constructor(
     private _id: string,
     private _title: string,
+    private _taxExcludingVATPrice: number,
     private _isAvailableForSale: boolean = false,
   ) {}
 
@@ -33,8 +34,12 @@ export class Book implements IEntity {
     this._id = id;
   }
 
+  public get taxExcludingVATPrice() {
+    return this._taxExcludingVATPrice;
+  }
+
   public isRegistrable() {
-    const result = this.id && this.title;
+    const result = this.id && this.title && this._taxExcludingVATPrice;
 
     if (!result) {
       throw new CanNotCreateBookError();
@@ -50,6 +55,6 @@ export class Book implements IEntity {
     if (this.isAvailableForSale) {
       throw new BookAlreadyAvailableForSaleError(this._id);
     }
-    return new Book(this.id, this.title, true);
+    return new Book(this.id, this.title, this._taxExcludingVATPrice, true);
   }
 }

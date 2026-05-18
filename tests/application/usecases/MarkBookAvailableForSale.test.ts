@@ -13,7 +13,7 @@ describe("MarkBookAvailableForSale", () => {
 
     const title = randBook().title;
 
-    const book = new Book(bookId, title, false);
+    const book = new Book(bookId, title, 0, false);
 
     await bookRepo.create(book);
 
@@ -32,7 +32,7 @@ describe("MarkBookAvailableForSale", () => {
 
     const title = randBook().title;
 
-    const book = new Book(bookId, title, true);
+    const book = new Book(bookId, title, 0, true);
 
     await bookRepo.create(book);
 

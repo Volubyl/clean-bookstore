@@ -1,0 +1,1 @@
+ALTER TABLE `books` ADD `excludingVATPrice` integer DEFAULT 0 NOT NULL;

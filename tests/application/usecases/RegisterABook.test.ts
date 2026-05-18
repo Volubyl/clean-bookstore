@@ -39,6 +39,7 @@ describe("Register a book", () => {
           bookSellerRepository,
           sessionService,
         ).execute({
+          excludingVATPrice: 0,
           title: title,
         }),
     );
@@ -54,6 +55,7 @@ describe("Register a book", () => {
           bookSellerRepository,
           sessionService,
         ).execute({
+          excludingVATPrice: 0,
           title: "",
         }),
       CanNotCreateBookError,
@@ -72,6 +74,7 @@ describe("Register a book", () => {
           bookSellerRepository,
           sessionService,
         ).execute({
+          excludingVATPrice: 0,
           title: randBook().title,
         }),
       NotAllowedToPermformActionError,
