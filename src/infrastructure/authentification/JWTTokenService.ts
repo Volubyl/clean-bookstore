@@ -4,6 +4,7 @@ import { ITokenService } from "./ITokenService";
 import "dotenv/config";
 
 import jwt from "jsonwebtoken";
+import { SessionExpiredError } from "@/application/errors/SessionExpiredError";
 
 export class JWTTokenService implements ITokenService {
   private secret: string;
@@ -19,7 +20,11 @@ export class JWTTokenService implements ITokenService {
   generateToken(payload: SessionData): string {
     return jwt.sign(payload, this.secret, { expiresIn: "3h" });
   }
-  verifyToken(token: string): SessionData {
-    return jwt.verify(token, this.secret) as SessionData;
+  verifyToken(token: string): SessionData | void {
+    try {
+      return jwt.verify(token, this.secret) as SessionData;
+    } catch (_) {
+      new SessionExpiredError();
+    }
   }
 }
