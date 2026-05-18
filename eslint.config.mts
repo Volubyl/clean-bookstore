@@ -27,4 +27,20 @@ export default defineConfig([
     language: "markdown/gfm",
     extends: ["markdown/recommended"],
   },
+
+  {
+    rules: {
+      // Sometimes it his required to write unsued vars like in "catch (e){}"
+      // unusded vars starting by "_" will be ignored
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          ignoreRestSiblings: true,
+        },
+      ],
+    },
+  },
 ]);
