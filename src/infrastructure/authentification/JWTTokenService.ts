@@ -1,3 +1,4 @@
+import { SessionData } from "@/domain/value-objects/SessionData";
 import { AuthentficationError } from "./AuthentificationError";
 import { ITokenService } from "./ITokenService";
 import "dotenv/config";
@@ -15,10 +16,10 @@ export class JWTTokenService implements ITokenService {
 
     this.secret = storedScret as string;
   }
-  generateToken(payload: { userId: string }): string {
+  generateToken(payload: SessionData): string {
     return jwt.sign(payload, this.secret, { expiresIn: "3h" });
   }
-  verifyToken(token: string): void {
-    jwt.verify(token, this.secret);
+  verifyToken(token: string): SessionData {
+    return jwt.verify(token, this.secret) as SessionData;
   }
 }
