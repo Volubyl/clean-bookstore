@@ -1,9 +1,9 @@
 import { IMapper } from "./IMapper";
-import { InferInsertModel } from "drizzle-orm";
 
 import { usersTable } from "../database/schema/users.schema";
 import { UserVO } from "@/domain/value-objects/UserVO";
 import { User } from "@/domain/entities/User";
+import { CanNotMapEntityError } from "../errors/CanNotMapEntityError";
 
 export class UserMapper implements IMapper<
   UserVO,
@@ -16,7 +16,13 @@ export class UserMapper implements IMapper<
       hashedPassword: entity.hashedPassword,
     };
   }
-  toDomainObject(row: InferInsertModel<typeof usersTable>): UserVO {
-    return new UserVO(row.id, row.email);
+  toDomainObject({
+    id,
+    email,
+  }: Partial<typeof usersTable.$inferInsert>): UserVO {
+    if (!id || !email) {
+      throw new CanNotMapEntityError("users");
+    }
+    return new UserVO(id, email);
   }
 }

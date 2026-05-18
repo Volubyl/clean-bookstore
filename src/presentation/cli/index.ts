@@ -6,7 +6,7 @@ import { BookMapper } from "@/infrastructure/mappers/book.mapper";
 import { RegisterABookCliCommand } from "./commands/registerABook.command";
 import { RegisterABook } from "@/application/use-cases/RegisterABook";
 import "dotenv/config";
-import { UserSignInCLICommand } from "./commands/userSignIn.command";
+import { UserSignUpCLICommand } from "./commands/userSignUp.command";
 import { CreateAUser } from "@/application/use-cases/CreateAUser";
 import { UserRepository } from "@/infrastructure/repositories/UserRepository";
 import { UserMapper } from "@/infrastructure/mappers/user.mapper";
@@ -15,6 +15,10 @@ import { CreateBookSellerCLICommand } from "./commands/createBookSeller.command"
 import { CreateBookSeller } from "@/application/use-cases/CreateBookSeller";
 import { BookSellerMapper } from "@/infrastructure/mappers/bookseller.mapper";
 import { BookSellerRepository } from "@/infrastructure/repositories/BookSellerRepository";
+import { UserSignInCLICommand } from "./commands/userSignIn.command";
+import { SignInUser } from "@/application/use-cases/SignInUser";
+import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
+import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
 
 const program = new Command();
 
@@ -63,9 +67,18 @@ const createAUserCommand = new CreateAUser(userRepository, passwordHasher);
 const bookSellerMapper = new BookSellerMapper();
 const bookSellerRepository = new BookSellerRepository(bookSellerMapper);
 
-const createBookSeller = new CreateBookSeller(
+const createBookSellerUseCase = new CreateBookSeller(
   bookSellerRepository,
   userRepository,
+);
+
+const tokenService = new JWTTokenService();
+const sessionService = new LocalSessionService(tokenService);
+
+const signInUserUseCase = new SignInUser(
+  userRepository,
+  sessionService,
+  passwordHasher,
 );
 
 /****
@@ -90,8 +103,10 @@ new MarkBookAvailableForSaleCliCommand(
 
 new RegisterABookCliCommand(program, registerABookCommand).register();
 
-new UserSignInCLICommand(program, createAUserCommand).register();
+new UserSignUpCLICommand(program, createAUserCommand).register();
 
-new CreateBookSellerCLICommand(program, createBookSeller).register();
+new CreateBookSellerCLICommand(program, createBookSellerUseCase).register();
+
+new UserSignInCLICommand(program, signInUserUseCase).register();
 
 program.parse(process.argv);

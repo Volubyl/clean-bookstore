@@ -2,14 +2,14 @@ import { ICreateAUserBoundary } from "./boundaries/ICreateAUserBoundary";
 
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
 import { CreateAUserVO } from "@/domain/value-objects/CreateAUserVO";
-import { IPasswordHasher } from "../IPasswordHasher";
+import { ICryptographyService } from "../ICryptographyService";
 import { User } from "@/domain/entities/User";
 import { UserWithSameEmailAlreadyExistsError } from "../errors/UserWithSameEmailAlreadyExistsError";
 
 export class CreateAUser implements ICreateAUserBoundary {
   constructor(
     private repository: IUserRepository,
-    private cryptoService: IPasswordHasher,
+    private cryptoService: ICryptographyService,
   ) {}
 
   async execute(request: CreateAUserVO): Promise<{ id: string }> {

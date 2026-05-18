@@ -10,12 +10,12 @@ import { InvalidEmailError } from "@/application/errors/InvalidEmailError";
 import { User } from "@/domain/entities/User";
 import { UserWithSameEmailAlreadyExistsError } from "@/application/errors/UserWithSameEmailAlreadyExistsError";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
-import { IPasswordHasher } from "@/application/IPasswordHasher";
+import { ICryptographyService } from "@/application/ICryptographyService";
 import { ICreateAUserBoundary } from "@/application/use-cases/boundaries/ICreateAUserBoundary";
 
 describe("Create a user", () => {
   let repo: IUserRepository;
-  let passwordHasher: IPasswordHasher;
+  let passwordHasher: ICryptographyService;
   let useCase: ICreateAUserBoundary;
 
   before(() => {

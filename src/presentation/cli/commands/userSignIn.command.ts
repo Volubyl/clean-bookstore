@@ -1,10 +1,10 @@
-import { CreateAUser } from "@/application/use-cases/CreateAUser";
+import { SignInUser } from "@/application/use-cases/SignInUser";
 import { Command } from "commander";
 
 export class UserSignInCLICommand {
   constructor(
     private readonly program: Command,
-    private readonly command: CreateAUser,
+    private readonly command: SignInUser,
   ) {}
 
   register(): void {
@@ -16,7 +16,7 @@ export class UserSignInCLICommand {
       .action(async (email, password) => {
         try {
           await this.command.execute({ email, password });
-          console.log(`▶ 👥  Welcome ! You're now registered with ${email}`);
+          console.log(`▶ 👥  Session started with success ! Enjoy!`);
         } catch (error) {
           console.log(error);
         }
