@@ -1,3 +1,3 @@
 export class MarkBookAvailableForSaleVO {
-  constructor(public bookId: string) {}
+  constructor(public title: string) {}
 }

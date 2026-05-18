@@ -11,12 +11,12 @@ export class MarkBookAvailableForSaleCliCommand {
     this.program
       .command("book:available")
       .description("Mark a book available for sell")
-      .argument("bookId", "the book id")
-      .action(async (str) => {
+      .argument("title", "the book title")
+      .action(async (title) => {
         try {
-          await this.command.execute({ bookId: str });
+          await this.command.execute({ title });
 
-          console.log(`▶ 📚 Well done book with ${str} is now available`);
+          console.log(`▶ 📚 Well done book with ${title} is now available`);
         } catch (error) {
           console.log(error);
         }

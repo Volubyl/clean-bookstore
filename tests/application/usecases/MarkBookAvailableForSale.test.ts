@@ -18,7 +18,7 @@ describe("MarkBookAvailableForSale", () => {
     await bookRepo.create(book);
 
     await new MarkBookAvailableForSale(bookRepo).execute({
-      bookId,
+      title,
     });
 
     const updatedBook = (await bookRepo.findById(bookId)) as Book;
@@ -38,7 +38,7 @@ describe("MarkBookAvailableForSale", () => {
 
     assert.rejects(async () => {
       await new MarkBookAvailableForSale(bookRepo).execute({
-        bookId,
+        title,
       });
     }, BookAlreadyAvailableForSaleError);
   });
