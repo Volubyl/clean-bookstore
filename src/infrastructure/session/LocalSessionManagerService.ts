@@ -23,7 +23,7 @@ export class LocalSessionService implements ISessionService {
     });
   }
 
-  async getSessionData(): Promise<SessionData> {
+  async getSessionData(): Promise<SessionData | void> {
     const token = await this.readToken();
     return this.tokenService.verifyToken(token);
   }

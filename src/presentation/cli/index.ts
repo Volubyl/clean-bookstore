@@ -56,8 +56,6 @@ const makeABookAvailableForSaleCommand = new MarkBookAvailableForSale(
   bookrepository,
 );
 
-const registerABookCommand = new RegisterABook(bookrepository);
-
 const userMapper = new UserMapper();
 const userRepository = new UserRepository(userMapper);
 const passwordHasher = new BCryptPasswordHasher();
@@ -74,6 +72,12 @@ const createBookSellerUseCase = new CreateBookSeller(
 
 const tokenService = new JWTTokenService();
 const sessionService = new LocalSessionService(tokenService);
+
+const registerABookCommand = new RegisterABook(
+  bookrepository,
+  bookSellerRepository,
+  sessionService,
+);
 
 const signInUserUseCase = new SignInUser(
   userRepository,

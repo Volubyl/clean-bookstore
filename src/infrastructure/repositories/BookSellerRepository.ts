@@ -13,6 +13,10 @@ export class BookSellerRepository implements IBookSellerRepository {
       .from(booksellerTable)
       .where(eq(booksellerTable.userId, id))
       .limit(1);
+
+    if (row.length === 0) {
+      return;
+    }
     return this.mapper.toDomainObject(row[0]);
   }
   async create(bookSeller: BookSeller): Promise<string> {
@@ -21,12 +25,16 @@ export class BookSellerRepository implements IBookSellerRepository {
       .values(this.mapper.toPersistance(bookSeller));
     return bookSeller.id;
   }
-  async findById(id: string): Promise<BookSeller> {
+  async findById(id: string): Promise<BookSeller | void> {
     const row = await client
       .select()
       .from(booksellerTable)
       .where(eq(booksellerTable.id, id))
       .limit(1);
+
+    if (row.length === 0) {
+      return;
+    }
     return this.mapper.toDomainObject(row[0]);
   }
 }
