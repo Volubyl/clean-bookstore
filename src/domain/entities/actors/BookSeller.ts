@@ -1,25 +1,13 @@
-import { UserVO } from "@/domain/value-objects/UserVO";
+import { IDiscountable } from "@/domain/IDiscountable";
 import { IEntity } from "../IEntity";
 
-export class BookSeller implements IEntity {
+export class BookSeller implements IEntity, IDiscountable {
   constructor(
-    private _id: string,
-    private _userId: string,
+    public readonly id: string,
+    public readonly userId: string,
   ) {}
 
-  get id() {
-    return this._id;
-  }
-
-  set id(id: string) {
-    this._id = id;
-  }
-
-  get userId() {
-    return this._userId;
-  }
-
-  set userId(userId: string) {
-    this._userId = userId;
+  getPurchaseDiscount(): number {
+    return 0.2; // Booksellers receive a 20% discount on their purchases
   }
 }

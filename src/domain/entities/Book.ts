@@ -1,45 +1,22 @@
 import { BookAlreadyAvailableForSaleError } from "../errors/BookAlreadyAvailableForSaleError";
 import { CanNotCreateBookError } from "../errors/CanNotCreateBookError";
+import { IAvailableForSale } from "../IAvailableForSale";
 import { IEntity } from "./IEntity";
 
-export class Book implements IEntity {
+export class Book implements IEntity, IAvailableForSale {
   constructor(
-    private _id: string,
-    private _title: string,
-    private _taxExcludingVATPrice: number,
-    private _isAvailableForSale: boolean = false,
+    public readonly id: string,
+    public readonly title: string,
+    public readonly priceExcludingTax: number,
+    public readonly isAvailableForSale: boolean = false,
   ) {}
 
-  public get isAvailableForSale() {
-    return this._isAvailableForSale;
+  public getPriceExcludingTax(): number {
+    return this.priceExcludingTax;
   }
 
-  public set isAvailableForSale(isAvailableForSale: boolean) {
-    this._isAvailableForSale = isAvailableForSale;
-  }
-
-  public set title(title: string) {
-    this._title = title;
-  }
-
-  public get title() {
-    return this._title;
-  }
-
-  public get id() {
-    return this._id;
-  }
-
-  public set id(id: string) {
-    this._id = id;
-  }
-
-  public get taxExcludingVATPrice() {
-    return this._taxExcludingVATPrice;
-  }
-
-  public isRegistrable() {
-    const result = this.id && this.title && this._taxExcludingVATPrice;
+  public isRegistrable(): void {
+    const result = !!this.id && !!this.title && !!this.priceExcludingTax;
 
     if (!result) {
       throw new CanNotCreateBookError();
@@ -50,11 +27,10 @@ export class Book implements IEntity {
    * La notion de disponible à la vente est un "invariant" de la class Book.
    * C'est à la class Book qui doit garantir si un livre est disponnible à la vente ou non
    */
-
-  public markAsAvailableForSale() {
+  public markAsAvailableForSale(): Book {
     if (this.isAvailableForSale) {
-      throw new BookAlreadyAvailableForSaleError(this._id);
+      throw new BookAlreadyAvailableForSaleError(this.id);
     }
-    return new Book(this.id, this.title, this._taxExcludingVATPrice, true);
+    return new Book(this.id, this.title, this.priceExcludingTax, true);
   }
 }
