@@ -11,10 +11,11 @@ export class RegisterABookCliCommand {
     this.program
       .command("book:create")
       .description("Mark a book available for sell")
-      .argument("name", "the book name")
-      .action(async (name) => {
+      .argument("<name>", "the book name")
+      .argument("<price>", "le prix du livre HTVA")
+      .action(async (name, price) => {
         try {
-          await this.command.execute({ title: name });
+          await this.command.execute({ title: name, priceExcludingTax: price });
           console.log(`▶ 📚 Well done ${name} has been successfuly registered`);
         } catch (error) {
           console.log(error);

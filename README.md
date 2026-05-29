@@ -173,6 +173,8 @@ Si l'on prend le use case suivant :
 
 La notion de disponibilité d'un livre à la vente est un invariant de la classe `Book` (qui est l'entité qui représente dans le logiciel un livre). Il sera donc de la responsabilité de `Book` de vérifier si il est disponible à la vente ou pas.
 
+## Notion de value object
+
 ## Les complexité que je ressens
 
 ### De la difficulté à nommer les choses

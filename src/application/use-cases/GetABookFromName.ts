@@ -6,11 +6,13 @@ import { ISessionService } from "../ISessionService";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
 import { PriceCalculator } from "@/domain/services/PriceCalculator";
 import { NoBookFoundError } from "../errors/NoBookFoundError";
+import { IAccountantRepository } from "@/domain/repositories/IAccountantRepository";
 
 export class GetABookFromName implements IGetABookFromName {
   constructor(
     private readonly bookRepository: IBookRepository,
     private readonly bookSellerRepository: IBookSellerRepository,
+    private readonly accountantRepository: IAccountantRepository,
     private readonly sessionService: ISessionService,
   ) {}
   async execute(request: GetABookFromNameVO): Promise<BookVO> {
@@ -34,9 +36,13 @@ export class GetABookFromName implements IGetABookFromName {
       sessionData.userId,
     );
 
+    const possibleAccountant = await this.accountantRepository.findByUserId(
+      sessionData.userId,
+    );
+
     const price = new PriceCalculator(
       book,
-      possibleBookSeller,
+      possibleBookSeller || possibleAccountant,
     ).getFinalTaxIncludedPrice();
 
     return new BookVO(name, price);

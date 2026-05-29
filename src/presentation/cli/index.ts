@@ -19,6 +19,10 @@ import { UserSignInCLICommand } from "./commands/userSignIn.command";
 import { SignInUser } from "@/application/use-cases/SignInUser";
 import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
 import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
+import { GetBookInformationsCLICommand } from "./commands/getBookInformations.command";
+import { GetABookFromName } from "@/application/use-cases/GetABookFromName";
+import { AccountantMapper } from "@/infrastructure/mappers/accountant.mapper";
+import { AccountantRespository } from "@/infrastructure/repositories/AccountantRepository";
 
 const program = new Command();
 
@@ -65,6 +69,10 @@ const createAUserCommand = new CreateAUser(userRepository, passwordHasher);
 const bookSellerMapper = new BookSellerMapper();
 const bookSellerRepository = new BookSellerRepository(bookSellerMapper);
 
+const accountantMapper = new AccountantMapper();
+
+const accountantRepository = new AccountantRespository(accountantMapper);
+
 const createBookSellerUseCase = new CreateBookSeller(
   bookSellerRepository,
   userRepository,
@@ -83,6 +91,13 @@ const signInUserUseCase = new SignInUser(
   userRepository,
   sessionService,
   passwordHasher,
+);
+
+const getBookInformationsUseCase = new GetABookFromName(
+  bookrepository,
+  bookSellerRepository,
+  accountantRepository,
+  sessionService,
 );
 
 /****
@@ -112,5 +127,10 @@ new UserSignUpCLICommand(program, createAUserCommand).register();
 new CreateBookSellerCLICommand(program, createBookSellerUseCase).register();
 
 new UserSignInCLICommand(program, signInUserUseCase).register();
+
+new GetBookInformationsCLICommand(
+  program,
+  getBookInformationsUseCase,
+).register();
 
 program.parse(process.argv);
