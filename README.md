@@ -48,7 +48,7 @@ erDiagram
 
 J'ai fais le choix de diviser le logiciel en 4 couches, les voici en partant de l'extérieur vers l'intérieur
 
-```
+```bash
             ┌────────────────────────────────┐
             │           Présentation         │
             │  ┌──────────────────────────┐  │

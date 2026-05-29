@@ -32,9 +32,6 @@ export class UserRepository implements IUserRepository {
     return user.id;
   }
   async findByEmail(email: string): Promise<UserVO | void> {
-    //We don't want the hashed password to be leaked in the app
-    // so we exclude it from the select query
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { hashedPassword, ...rest } = getTableColumns(usersTable);
     const row = await client
       .select(rest)
