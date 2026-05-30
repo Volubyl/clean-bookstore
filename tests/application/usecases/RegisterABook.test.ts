@@ -1,7 +1,7 @@
 import { it, describe, before } from "node:test";
 import assert from "node:assert";
 import { FakeBookRepository } from "../infrastructure/repositories/FakeBookRepository";
-import { randBook } from "@ngneat/falso";
+import { randBook, randText } from "@ngneat/falso";
 import { RegisterABook } from "@/application/use-cases/RegisterABook";
 import { CanNotCreateBookError } from "@/domain/errors/CanNotCreateBookError";
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
@@ -39,6 +39,7 @@ describe("Register a book", () => {
           bookSellerRepository,
           sessionService,
         ).execute({
+          ISBN: randText(),
           priceExcludingTax: 20,
           title: title,
         }),
@@ -55,6 +56,7 @@ describe("Register a book", () => {
           bookSellerRepository,
           sessionService,
         ).execute({
+          ISBN: randText(),
           priceExcludingTax: 20,
           title: "",
         }),
@@ -74,6 +76,7 @@ describe("Register a book", () => {
           bookSellerRepository,
           sessionService,
         ).execute({
+          ISBN: randText(),
           priceExcludingTax: 20,
           title: randBook().title,
         }),

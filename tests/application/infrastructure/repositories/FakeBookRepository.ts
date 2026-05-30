@@ -3,6 +3,14 @@ import { IBookRepository } from "@/domain/repositories/IBookRepository";
 
 export class FakeBookRepository implements IBookRepository {
   constructor(private books = new Map<string, Book>()) {}
+  async findByTitleOrISBN(title?: string, ISBN?: string): Promise<Book | void> {
+    for (const book of this.books.values()) {
+      if (book.title === title || book.ISBN === ISBN) {
+        return book;
+      }
+    }
+    return;
+  }
   async findByTitle(title: string): Promise<Book | void> {
     for (const book of this.books.values()) {
       if (book.title === title) {

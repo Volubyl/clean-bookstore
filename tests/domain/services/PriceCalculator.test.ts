@@ -1,24 +1,20 @@
 import { BookSeller } from "@/domain/entities/actors/BookSeller";
-import { Book } from "@/domain/entities/Book";
 import { PriceCalculator } from "@/domain/services/PriceCalculator";
-import { randBook } from "@ngneat/falso";
 import assert from "node:assert";
 import test from "node:test";
+import { buildOne } from "../../helpers/test-factories/FakeBook";
 
 test("PriceCalculator", (t) => {
   t.test("should return the final tax excluding price", () => {
     const bookPrice = 20;
-    const book = new Book(
-      crypto.randomUUID(),
-      randBook().title,
-      bookPrice,
-      true,
-    );
+    const newBook = buildOne({
+      priceExcludingTax: bookPrice,
+    });
     const bookSeller = new BookSeller(crypto.randomUUID(), crypto.randomUUID());
 
     const finalPrice = 20 - 0.2 * 20;
 
-    const priceCalculator = new PriceCalculator(book, bookSeller);
+    const priceCalculator = new PriceCalculator(newBook, bookSeller);
 
     const result = priceCalculator.getFinalTaxExcludingPrice();
 
@@ -31,17 +27,14 @@ test("PriceCalculator", (t) => {
     const discount = 0.2;
 
     const VAT = 1.2;
-    const book = new Book(
-      crypto.randomUUID(),
-      randBook().title,
-      bookPrice,
-      true,
-    );
+    const newBook = buildOne({
+      priceExcludingTax: bookPrice,
+    });
     const bookSeller = new BookSeller(crypto.randomUUID(), crypto.randomUUID());
 
     const finalPrice = (bookPrice - discount * bookPrice) * VAT;
 
-    const priceCalculator = new PriceCalculator(book, bookSeller);
+    const priceCalculator = new PriceCalculator(newBook, bookSeller);
 
     const result = priceCalculator.getFinalTaxIncludedPrice();
 
@@ -56,16 +49,13 @@ test("PriceCalculator", (t) => {
       const discount = 0;
 
       const VAT = 1.2;
-      const book = new Book(
-        crypto.randomUUID(),
-        randBook().title,
-        bookPrice,
-        true,
-      );
+      const newBook = buildOne({
+        priceExcludingTax: bookPrice,
+      });
 
       const finalPrice = (bookPrice - discount * bookPrice) * VAT;
 
-      const priceCalculator = new PriceCalculator(book);
+      const priceCalculator = new PriceCalculator(newBook);
 
       const result = priceCalculator.getFinalTaxIncludedPrice();
 

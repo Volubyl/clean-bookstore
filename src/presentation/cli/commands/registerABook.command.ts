@@ -13,9 +13,14 @@ export class RegisterABookCliCommand {
       .description("Mark a book available for sell")
       .argument("<name>", "the book name")
       .argument("<price>", "le prix du livre HTVA")
-      .action(async (name, price) => {
+      .argument("<ISBN>", "le prix du livre HTVA")
+      .action(async (name, price, ISBN) => {
         try {
-          await this.command.execute({ title: name, priceExcludingTax: price });
+          await this.command.execute({
+            title: name,
+            priceExcludingTax: price,
+            ISBN,
+          });
           console.log(`▶ 📚 Well done ${name} has been successfuly registered`);
         } catch (error) {
           console.log(error);

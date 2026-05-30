@@ -6,17 +6,28 @@ import { IEntity } from "./IEntity";
 export class Book implements IEntity, IAvailableForSale {
   constructor(
     public readonly id: string,
+    public readonly ISBN: string,
     public readonly title: string,
     public readonly priceExcludingTax: number,
     public readonly isAvailableForSale: boolean = false,
-  ) {}
+  ) {
+    this.isValidISBN(ISBN);
+  }
 
   public getPriceExcludingTax(): number {
     return this.priceExcludingTax;
   }
 
+  private isValidISBN(ISBN: string) {
+    const isValid = /^(?=(?:\D*\d){10}(?:(?:\D*\d){3})?$)[\d-]+$/.test(ISBN);
+
+    if (!isValid) {
+    }
+  }
+
   public isRegistrable(): void {
-    const result = !!this.id && !!this.title && !!this.priceExcludingTax;
+    const result =
+      !!this.id && !!this.title && !!this.ISBN && !!this.priceExcludingTax;
 
     if (!result) {
       throw new CanNotCreateBookError();
@@ -31,6 +42,12 @@ export class Book implements IEntity, IAvailableForSale {
     if (this.isAvailableForSale) {
       throw new BookAlreadyAvailableForSaleError(this.id);
     }
-    return new Book(this.id, this.title, this.priceExcludingTax, true);
+    return new Book(
+      this.id,
+      this.ISBN,
+      this.title,
+      this.priceExcludingTax,
+      true,
+    );
   }
 }

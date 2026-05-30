@@ -28,10 +28,10 @@ export class RegisterABook implements IRegisterABookBoundary {
       throw new NotAllowedToPermformActionError();
     }
 
-    const { title, priceExcludingTax } = request;
+    const { title, priceExcludingTax, ISBN } = request;
     const id = crypto.randomUUID();
 
-    const newBook = new Book(id, title, priceExcludingTax, false);
+    const newBook = new Book(id, ISBN, title, priceExcludingTax, false);
 
     newBook.isRegistrable();
 

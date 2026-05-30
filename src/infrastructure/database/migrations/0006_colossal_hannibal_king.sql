@@ -1,0 +1,8 @@
+ALTER TABLE `books` ADD `ISBN` text;
+
+UPDATE "books" 
+SET "ISBN" = 'ISBN-' || SUBSTR(HEX(RANDOMBLOB(7)), 1, 13)
+WHERE "ISBN" IS NULL;
+
+ALTER TABLE "books" MODIFY COLUMN "ISBN" text NOT NULL;
+CREATE UNIQUE INDEX `books_ISBN_unique` ON `books` (`ISBN`);

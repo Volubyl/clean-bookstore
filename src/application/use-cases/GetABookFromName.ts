@@ -1,12 +1,14 @@
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
 import { IGetABookFromName } from "./boundaries/IGetABookFromNameBoundary";
-import { GetABookFromNameVO } from "./value-objects/inputs/GetABookFromNameVO";
+
 import { BookVO } from "./value-objects/outputs/BookVO";
 import { ISessionService } from "../ISessionService";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
 import { PriceCalculator } from "@/domain/services/PriceCalculator";
 import { NoBookFoundError } from "../errors/NoBookFoundError";
 import { IAccountantRepository } from "@/domain/repositories/IAccountantRepository";
+import { GetABookFromNameOrISBNVO } from "./value-objects/inputs/GetABookFromNameOrISBNVO";
+import { MustHaveISBNOrNameError } from "../errors/MustHaveISBNOrNameError";
 
 export class GetABookFromName implements IGetABookFromName {
   constructor(
@@ -15,10 +17,14 @@ export class GetABookFromName implements IGetABookFromName {
     private readonly accountantRepository: IAccountantRepository,
     private readonly sessionService: ISessionService,
   ) {}
-  async execute(request: GetABookFromNameVO): Promise<BookVO> {
-    const { name } = request;
+  async execute(request: GetABookFromNameOrISBNVO): Promise<BookVO> {
+    const { name, ISBN } = request;
 
-    const book = await this.bookRepository.findByTitle(name);
+    if (!name && !ISBN) {
+      throw new MustHaveISBNOrNameError();
+    }
+
+    const book = await this.bookRepository.findByTitleOrISBN(name, ISBN);
 
     if (!book) {
       throw new NoBookFoundError(name);
@@ -29,7 +35,7 @@ export class GetABookFromName implements IGetABookFromName {
     if (!sessionData) {
       const price = new PriceCalculator(book).getFinalTaxIncludedPrice();
 
-      return new BookVO(name, price);
+      return new BookVO(book.title, price, book.ISBN);
     }
 
     const possibleBookSeller = await this.bookSellerRepository.findByUserId(
@@ -45,6 +51,6 @@ export class GetABookFromName implements IGetABookFromName {
       possibleBookSeller || possibleAccountant,
     ).getFinalTaxIncludedPrice();
 
-    return new BookVO(name, price);
+    return new BookVO(book.title, price, book.ISBN);
   }
 }
