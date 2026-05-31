@@ -66,6 +66,9 @@ const userMapper = new UserMapper();
 const userRepository = new UserRepository(userMapper);
 const passwordHasher = new BCryptPasswordHasher();
 
+const tokenService = new JWTTokenService();
+const sessionService = new LocalSessionService(tokenService);
+
 const createAUserCommand = new CreateAUser(userRepository, passwordHasher);
 
 const bookSellerMapper = new BookSellerMapper();
@@ -79,9 +82,6 @@ const createBookSellerUseCase = new CreateBookSeller(
   bookSellerRepository,
   userRepository,
 );
-
-const tokenService = new JWTTokenService();
-const sessionService = new LocalSessionService(tokenService);
 
 const registerABookCommand = new RegisterABook(
   bookrepository,
@@ -104,15 +104,18 @@ const getBookInformationsUseCase = new GetABookFromName(
 
 /****
  * 
- *    ________    ____   __________  __  _____  ______    _   ______     
-  / ____/ /   /  _/  / ____/ __ \/  |/  /  |/  /   |  / | / / __ \    
- / /   / /    / /   / /   / / / / /|_/ / /|_/ / /| | /  |/ / / / /    
-/ /___/ /____/ /   / /___/ /_/ / /  / / /  / / ___ |/ /|  / /_/ /     
-\____/_____/___/___\____/\____/_/__/_/_/_ /_/_/ _|_/_/_|_/_____/_   __
-   / __ \/ ____/ ____/  _/ ___/_  __/ __ \/   |/_  __/  _/ __ \/ | / /
-  / /_/ / __/ / / __ / / \__ \ / / / /_/ / /| | / /  / // / / /  |/ / 
- / _, _/ /___/ /_/ // / ___/ // / / _, _/ ___ |/ / _/ // /_/ / /|  /  
-/_/ |_/_____/\____/___//____//_/ /_/ |_/_/  |_/_/ /___/\____/_/ |_/   
+_________                                           .___                      
+\_   ___ \  ____   _____   _____ _____    ____    __| _/                      
+/    \  \/ /  _ \ /     \ /     \\__  \  /    \  / __ |                       
+\     \___(  <_> )  Y Y  \  Y Y  \/ __ \|   |  \/ /_/ |                       
+ \______  /\____/|__|_|  /__|_|  (____  /___|  /\____ |                       
+        \/             \/      \/     \/     \/      \/                       
+__________              .__          __                 __  .__               
+\______   \ ____   ____ |__| _______/  |_____________ _/  |_|__| ____   ____  
+ |       _// __ \ / ___\|  |/  ___/\   __\_  __ \__  \\   __\  |/  _ \ /    \ 
+ |    |   \  ___// /_/  >  |\___ \  |  |  |  | \// __ \|  | |  (  <_> )   |  \
+ |____|_  /\___  >___  /|__/____  > |__|  |__|  (____  /__| |__|\____/|___|  /
+        \/     \/_____/         \/                   \/                    \/ 
           
  -> Register the CLI commands below
  */

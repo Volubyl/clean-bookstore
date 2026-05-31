@@ -1,39 +1,33 @@
 import { defineConfig } from "vite";
-import path from "path";
+import path from "node:path";
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "src"),
+    },
+  },
+
   build: {
     ssr: true,
+    target: "node20",
+
     outDir: "dist",
     emptyOutDir: true,
-    lib: {
-      entry: path.resolve(__dirname, "src/presentation/cli/index.ts"),
-      formats: ["es"],
-      // fileName ici est utilisé par Vite seulement dans certains cas ; on force aussi entryFileNames ci‑dessous
-      fileName: () => "cli.mjs",
-    },
-    rollupOptions: {
-      external: [
-        "@libsql/client",
-        "@ngneat/falso",
-        "bcrypt",
-        "cli-table3",
-        "commander",
-        "dotenv",
-        "drizzle-orm",
-        "jsonwebtoken",
-        /^node:/,
-      ],
-      output: {
-        entryFileNames: "cli.mjs",
 
-        preserveModules: false,
+    minify: "terser",
+
+    rollupOptions: {
+      input: {
+        cli: path.resolve(__dirname, "src/presentation/cli/index.ts"),
+        api: path.resolve(__dirname, "src/presentation/api/index.ts"),
+      },
+
+      external: [/^node:/, "bcrypt"],
+
+      output: {
+        entryFileNames: "[name].mjs",
       },
     },
-    target: "node20",
-    minify: "terser",
-  },
-  resolve: {
-    alias: { "@": path.resolve(__dirname, "src") },
   },
 });
