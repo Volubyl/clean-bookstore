@@ -1,4 +1,10 @@
 {
+  "name": "clean-book-store-manager",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "book-store": "./dist/cli.mjs"
+  },
   "dependencies": {
     "@libsql/client": "^0.17.3",
     "@ngneat/falso": "^8.0.2",
@@ -23,12 +29,16 @@
     "globals": "^17.6.0",
     "jiti": "^2.7.0",
     "prettier": "3.8.3",
-    "tsx": "^4.21.0",
-    "typescript-eslint": "^8.59.2"
+    "terser": "^5.48.0",
+    "tsx": "^4.0.0",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.14"
   },
   "scripts": {
+    "build:cli": "vite build && chmod +x dist/cli.mjs",
+    "dev:cli": "vite build --mode development",
     "format": "npx prettier . --write",
-    "test": "node --import tsx --test tests/**/*.test.ts ",
+    "test": "node --import tsx --test tests/**/*.test.ts",
     "lint": "eslint .",
     "db:migrate:generate": "drizzle-kit generate --config=src/infrastructure/database/config.ts",
     "db:migrate:apply": "drizzle-kit migrate --config=src/infrastructure/database/config.ts"

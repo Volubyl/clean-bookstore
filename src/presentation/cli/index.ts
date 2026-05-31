@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { Command } from "commander";
 import { MarkBookAvailableForSaleCliCommand } from "./commands/markBookAvailabeForSale.command";
 import { MarkBookAvailableForSale } from "@/application/use-cases/MarkBookAvailableForSale";
