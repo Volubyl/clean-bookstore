@@ -1,7 +1,16 @@
 import { defineConfig } from "vite";
 import path from "node:path";
+import checker from "vite-plugin-checker";
 
 export default defineConfig({
+  plugins: [
+    checker({
+      typescript: {
+        tsconfigPath: "./tsconfig.json",
+      },
+    }),
+  ],
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
