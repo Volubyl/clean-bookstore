@@ -1,6 +1,6 @@
-import { GetABookFromNameVO } from "../value-objects/inputs/GetABookFromNameOrISBNVO";
+import { GetABookFromNameOrISBNVO } from "../value-objects/inputs/GetABookFromNameOrISBNVO";
 import { BookVO } from "../value-objects/outputs/BookVO";
 
 export interface IGetABookFromName {
-  execute(request: GetABookFromNameVO): Promise<BookVO>;
+  execute(request: GetABookFromNameOrISBNVO): Promise<BookVO>;
 }

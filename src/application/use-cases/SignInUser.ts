@@ -1,18 +1,18 @@
 import { SignInUserVO } from "@/domain/value-objects/SignInUserVO";
 import { ISignInUserBoundary } from "./boundaries/ISignInUserBoundary";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
-import { ISessionService } from "../ISessionService";
 import { UserDoesNotExistError } from "../errors/UserDoesNotExistError";
 import { ICryptographyService } from "../ICryptographyService";
 import { PasswordDoesNotMatchError } from "../errors/PasswordDoesNotMatchError";
+import { ITokenService } from "@/infrastructure/authentification/ITokenService";
 
 export class SignInUser implements ISignInUserBoundary {
   constructor(
     private userRepository: IUserRepository,
-    private sessionService: ISessionService,
+    private tokenService: ITokenService,
     private passwordHasher: ICryptographyService,
   ) {}
-  async execute(request: SignInUserVO): Promise<void> {
+  async execute(request: SignInUserVO): Promise<string> {
     const { password, email } = request;
 
     const user = await this.userRepository.findByEmailWithPassword(email);
@@ -25,6 +25,6 @@ export class SignInUser implements ISignInUserBoundary {
       throw new PasswordDoesNotMatchError();
     }
 
-    this.sessionService.storeToken({ userId: user.id });
+    return this.tokenService.generateToken({ userId: user.id });
   }
 }

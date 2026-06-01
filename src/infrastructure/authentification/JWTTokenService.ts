@@ -20,11 +20,11 @@ export class JWTTokenService implements ITokenService {
   generateToken(payload: SessionData): string {
     return jwt.sign(payload, this.secret, { expiresIn: "3h" });
   }
-  verifyToken(token: string): SessionData | void {
+  verifyToken(token: string): SessionData {
     try {
       return jwt.verify(token, this.secret) as SessionData;
     } catch (_) {
-      new SessionExpiredError();
+      throw new SessionExpiredError();
     }
   }
 }

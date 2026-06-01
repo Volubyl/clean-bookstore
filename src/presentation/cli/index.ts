@@ -67,7 +67,6 @@ const userRepository = new UserRepository(userMapper);
 const passwordHasher = new BCryptPasswordHasher();
 
 const tokenService = new JWTTokenService();
-const sessionService = new LocalSessionService(tokenService);
 
 const createAUserCommand = new CreateAUser(userRepository, passwordHasher);
 
@@ -86,12 +85,11 @@ const createBookSellerUseCase = new CreateBookSeller(
 const registerABookCommand = new RegisterABook(
   bookrepository,
   bookSellerRepository,
-  sessionService,
 );
 
 const signInUserUseCase = new SignInUser(
   userRepository,
-  sessionService,
+  tokenService,
   passwordHasher,
 );
 
@@ -99,7 +97,6 @@ const getBookInformationsUseCase = new GetABookFromName(
   bookrepository,
   bookSellerRepository,
   accountantRepository,
-  sessionService,
 );
 
 /****

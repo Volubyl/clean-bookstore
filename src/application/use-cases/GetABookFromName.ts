@@ -2,7 +2,6 @@ import { IBookRepository } from "@/domain/repositories/IBookRepository";
 import { IGetABookFromName } from "./boundaries/IGetABookFromNameBoundary";
 
 import { BookVO } from "./value-objects/outputs/BookVO";
-import { ISessionService } from "../ISessionService";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
 import { PriceCalculator } from "@/domain/services/PriceCalculator";
 import { NoBookFoundError } from "../errors/NoBookFoundError";
@@ -15,10 +14,9 @@ export class GetABookFromName implements IGetABookFromName {
     private readonly bookRepository: IBookRepository,
     private readonly bookSellerRepository: IBookSellerRepository,
     private readonly accountantRepository: IAccountantRepository,
-    private readonly sessionService: ISessionService,
   ) {}
   async execute(request: GetABookFromNameOrISBNVO): Promise<BookVO> {
-    const { name, ISBN } = request;
+    const { name, ISBN, signedInUserId } = request;
 
     if (!name && !ISBN) {
       throw new MustHaveISBNOrNameError();
@@ -30,21 +28,17 @@ export class GetABookFromName implements IGetABookFromName {
       throw new NoBookFoundError(name);
     }
 
-    const sessionData = await this.sessionService.getSessionData();
-
-    if (!sessionData) {
+    if (!signedInUserId) {
       const price = new PriceCalculator(book).getFinalTaxIncludedPrice();
 
       return new BookVO(book.title, price, book.ISBN);
     }
 
-    const possibleBookSeller = await this.bookSellerRepository.findByUserId(
-      sessionData.userId,
-    );
+    const possibleBookSeller =
+      await this.bookSellerRepository.findByUserId(signedInUserId);
 
-    const possibleAccountant = await this.accountantRepository.findByUserId(
-      sessionData.userId,
-    );
+    const possibleAccountant =
+      await this.accountantRepository.findByUserId(signedInUserId);
 
     const price = new PriceCalculator(
       book,

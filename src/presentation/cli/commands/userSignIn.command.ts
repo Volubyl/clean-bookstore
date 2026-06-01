@@ -1,4 +1,5 @@
 import { SignInUser } from "@/application/use-cases/SignInUser";
+import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
 import { Command } from "commander";
 
 export class UserSignInCLICommand {
@@ -15,7 +16,9 @@ export class UserSignInCLICommand {
       .argument("<password>", "your password")
       .action(async (email, password) => {
         try {
-          await this.command.execute({ email, password });
+          const token = await this.command.execute({ email, password });
+          const sessionStorage = new LocalSessionService();
+          sessionStorage.storeToken(token);
           console.log(`▶ 👥  Session started with success ! Enjoy!`);
         } catch (error) {
           console.log(error);

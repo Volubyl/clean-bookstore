@@ -1,7 +1,4 @@
-import { SessionData } from "@/domain/value-objects/SessionData";
-
 export interface ISessionService {
-  getSessionData(): Promise<SessionData | void>;
-  storeToken(data: SessionData): Promise<void>;
+  storeToken(token: string): Promise<void>;
   readToken(): Promise<string>;
 }

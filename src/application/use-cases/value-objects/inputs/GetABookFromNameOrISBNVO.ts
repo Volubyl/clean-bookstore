@@ -2,6 +2,7 @@ import { MustHaveISBNOrNameError } from "@/application/errors/MustHaveISBNOrName
 
 export class GetABookFromNameOrISBNVO {
   constructor(
+    public readonly signedInUserId?: string,
     public readonly name?: string,
     public readonly ISBN?: string,
   ) {
