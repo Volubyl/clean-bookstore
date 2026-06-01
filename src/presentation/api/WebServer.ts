@@ -1,6 +1,5 @@
 import { serve, type ServerType } from "@hono/node-server";
 import { OpenAPIHono } from "@hono/zod-openapi";
-import type { Hono } from "hono";
 
 type StartServerOptions = {
   port: number;
@@ -10,7 +9,7 @@ export class WebServer {
   private server?: ServerType;
 
   constructor(
-    private readonly app: OpenAPIHono,
+    private readonly app: OpenAPIHono<{ Variables: { userId: string } }>,
     private readonly options: StartServerOptions,
   ) {}
 

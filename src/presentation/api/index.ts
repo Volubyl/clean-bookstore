@@ -9,13 +9,25 @@ import { WebServer } from "./WebServer";
 import { HTTPException } from "hono/http-exception";
 import { UserDoesNotExistError } from "@/application/errors/UserDoesNotExistError";
 import { PasswordDoesNotMatchError } from "@/application/errors/PasswordDoesNotMatchError";
-import { setCookie } from "hono/cookie";
+import { route as RegisterAbookRoute } from "./routes/registerABook.route";
+import { RegisterABook } from "@/application/use-cases/RegisterABook";
+import { BookRepository } from "@/infrastructure/repositories/BookRepository";
+import { BookMapper } from "@/infrastructure/mappers/book.mapper";
+import { BookSellerRepository } from "@/infrastructure/repositories/BookSellerRepository";
+import { BookSellerMapper } from "@/infrastructure/mappers/bookseller.mapper";
+import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
+import { BookAlreadyExistsError } from "@/application/errors/BookAlreadyExistsError";
 
 const passwordHasher = new BCryptPasswordHasher();
 const tokenService = new JWTTokenService();
+
 const userRepository = new UserRepository(new UserMapper());
 
-const app = new OpenAPIHono();
+const bookRepository = new BookRepository(new BookMapper());
+
+const bookSellerRepository = new BookSellerRepository(new BookSellerMapper());
+
+const app = new OpenAPIHono<{ Variables: { userId: string } }>();
 app.openapi(UserSigninRoute, async (c) => {
   const { email, password } = c.req.valid("json");
 
@@ -28,8 +40,6 @@ app.openapi(UserSigninRoute, async (c) => {
 
     const token = await signInUserUseCase.execute({ email, password });
 
-    setCookie(c, "session", token);
-
     return c.json({
       token,
     });
@@ -40,6 +50,42 @@ app.openapi(UserSigninRoute, async (c) => {
 
     if (error instanceof PasswordDoesNotMatchError) {
       throw new HTTPException(401, { message: error.message });
+    }
+
+    throw new HTTPException(500, {
+      message: "unkown error",
+    });
+  }
+});
+
+app.openapi(RegisterAbookRoute, async (c) => {
+  try {
+    const userId = c.get("userId");
+
+    const { priceExcludingTax, ISBN, title } = c.req.valid("json");
+
+    const book = await new RegisterABook(
+      bookRepository,
+      bookSellerRepository,
+    ).execute({
+      ISBN,
+      priceExcludingTax,
+      userId,
+      title,
+    });
+
+    return c.json({
+      priceExcludingTax: book.price,
+      title: book.name,
+      ISBN: book.ISBN,
+    });
+  } catch (error) {
+    if (error instanceof NotAllowedToPermformActionError) {
+      throw new HTTPException(401, { message: error.message });
+    }
+
+    if (error instanceof BookAlreadyExistsError) {
+      throw new HTTPException(400, { message: error.message });
     }
 
     throw new HTTPException(500, {
