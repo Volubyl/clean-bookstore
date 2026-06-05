@@ -1,10 +1,10 @@
-import { CreateAUser } from "@/application/use-cases/CreateAUser";
+import { ICreateAUserBoundary } from "@/application/use-cases/boundaries/ICreateAUserBoundary";
 import { Command } from "commander";
 
 export class UserSignUpCLICommand {
   constructor(
     private readonly program: Command,
-    private readonly command: CreateAUser,
+    private readonly command: ICreateAUserBoundary,
   ) {}
 
   register(): void {

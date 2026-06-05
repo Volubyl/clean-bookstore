@@ -24,6 +24,7 @@ import { GetBookInformationsCLICommand } from "./commands/getBookInformations.co
 import { GetABookFromName } from "@/application/use-cases/GetABookFromName";
 import { AccountantMapper } from "@/infrastructure/mappers/accountant.mapper";
 import { AccountantRespository } from "@/infrastructure/repositories/AccountantRepository";
+import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
 
 const program = new Command();
 
@@ -98,6 +99,8 @@ const getBookInformationsUseCase = new GetABookFromName(
   accountantRepository,
 );
 
+const localSessionService = new LocalSessionService();
+
 /****
  * 
 _________                                           .___                      
@@ -121,13 +124,22 @@ new MarkBookAvailableForSaleCliCommand(
   makeABookAvailableForSaleCommand,
 ).register();
 
-new RegisterABookCliCommand(program, registerABookCommand).register();
+new RegisterABookCliCommand(
+  program,
+  registerABookCommand,
+  tokenService,
+  localSessionService,
+).register();
 
 new UserSignUpCLICommand(program, createAUserCommand).register();
 
 new CreateBookSellerCLICommand(program, createBookSellerUseCase).register();
 
-new UserSignInCLICommand(program, signInUserUseCase).register();
+new UserSignInCLICommand(
+  program,
+  signInUserUseCase,
+  localSessionService,
+).register();
 
 new GetBookInformationsCLICommand(
   program,

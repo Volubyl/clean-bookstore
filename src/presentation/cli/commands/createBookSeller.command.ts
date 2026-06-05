@@ -1,10 +1,10 @@
-import { CreateBookSeller } from "@/application/use-cases/CreateBookSeller";
+import { ICreateBookSellerBoundary } from "@/application/use-cases/boundaries/ICreateBookSellerBoundary";
 import { Command } from "commander";
 
 export class CreateBookSellerCLICommand {
   constructor(
     private readonly program: Command,
-    private readonly command: CreateBookSeller,
+    private readonly command: ICreateBookSellerBoundary,
   ) {}
 
   register(): void {

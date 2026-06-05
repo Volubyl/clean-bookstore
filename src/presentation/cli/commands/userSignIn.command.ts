@@ -1,11 +1,12 @@
-import { SignInUser } from "@/application/use-cases/SignInUser";
-import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
+import { ISessionService } from "@/application/ISessionService";
+import { ISignInUserBoundary } from "@/application/use-cases/boundaries/ISignInUserBoundary";
 import { Command } from "commander";
 
 export class UserSignInCLICommand {
   constructor(
     private readonly program: Command,
-    private readonly command: SignInUser,
+    private readonly command: ISignInUserBoundary,
+    private readonly sessionService: ISessionService,
   ) {}
 
   register(): void {
@@ -17,8 +18,7 @@ export class UserSignInCLICommand {
       .action(async (email, password) => {
         try {
           const token = await this.command.execute({ email, password });
-          const sessionStorage = new LocalSessionService();
-          sessionStorage.storeToken(token);
+          this.sessionService.storeToken(token);
           console.log(`▶ 👥  Session started with success ! Enjoy!`);
         } catch (error) {
           console.log(error);

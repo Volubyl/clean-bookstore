@@ -1,12 +1,15 @@
-import { RegisterABook } from "@/application/use-cases/RegisterABook";
-import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
-import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
+import { ISessionService } from "@/application/ISessionService";
+import { IRegisterABookBoundary } from "@/application/use-cases/boundaries/IRegisterABookBoundary";
+import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
+import { ITokenService } from "@/infrastructure/authentification/ITokenService";
 import { Command } from "commander";
 
 export class RegisterABookCliCommand {
   constructor(
     private readonly program: Command,
-    private readonly command: RegisterABook,
+    private readonly command: IRegisterABookBoundary,
+    private readonly tokenService: ITokenService,
+    private readonly sessionService: ISessionService,
   ) {}
 
   register(): void {
@@ -18,15 +21,18 @@ export class RegisterABookCliCommand {
       .argument("<ISBN>", "le prix du livre HTVA")
       .action(async (name, price, ISBN) => {
         try {
-          const sessionService = new LocalSessionService();
-          const token = await sessionService.readToken();
-          const { userId } = new JWTTokenService().verifyToken(token);
+          const token = await this.sessionService.readToken();
+          const sessionData = this.tokenService.verifyToken(token);
+
+          if (!sessionData) {
+            throw new NotAllowedToPermformActionError();
+          }
 
           await this.command.execute({
             title: name,
             priceExcludingTax: price,
             ISBN,
-            userId,
+            userId: sessionData.userId,
           });
           console.log(`▶ 📚 Well done ${name} has been successfuly registered`);
         } catch (error) {

@@ -1,10 +1,10 @@
-import { MarkBookAvailableForSale } from "@/application/use-cases/MarkBookAvailableForSale";
+import { IMarkBookAvailableForSaleBoundary } from "@/application/use-cases/boundaries/IMarkBookAvailableForSaleBoundary copy";
 import { Command } from "commander";
 
 export class MarkBookAvailableForSaleCliCommand {
   constructor(
     private readonly program: Command,
-    private readonly command: MarkBookAvailableForSale,
+    private readonly command: IMarkBookAvailableForSaleBoundary,
   ) {}
 
   register(): void {
