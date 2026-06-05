@@ -1,8 +1,6 @@
-import { SessionExpiredError } from "@/application/errors/SessionExpiredError";
-import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
 import { z, createRoute } from "@hono/zod-openapi";
 import { bearerAuth } from "hono/bearer-auth";
-import { HTTPException } from "hono/http-exception";
+import { TokenVerifier } from "../authentification/TokenVerifier";
 
 const Book = z
   .object({
@@ -27,22 +25,7 @@ export const route = createRoute({
   },
   middleware: [
     bearerAuth({
-      verifyToken: async (token, c) => {
-        try {
-          const { userId } = new JWTTokenService().verifyToken(token);
-
-          console.log(userId);
-          c.set("userId", userId);
-
-          return true;
-        } catch (error) {
-          if (error instanceof SessionExpiredError) {
-            throw new HTTPException(401, { message: error.message });
-          }
-
-          return false;
-        }
-      },
+      verifyToken: TokenVerifier.verify,
     }),
   ],
   responses: {
