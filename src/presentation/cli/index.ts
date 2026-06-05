@@ -19,7 +19,6 @@ import { BookSellerMapper } from "@/infrastructure/mappers/bookseller.mapper";
 import { BookSellerRepository } from "@/infrastructure/repositories/BookSellerRepository";
 import { UserSignInCLICommand } from "./commands/userSignIn.command";
 import { SignInUser } from "@/application/use-cases/SignInUser";
-import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
 import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
 import { GetBookInformationsCLICommand } from "./commands/getBookInformations.command";
 import { GetABookFromName } from "@/application/use-cases/GetABookFromName";

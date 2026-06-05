@@ -6,8 +6,12 @@ import { HTTPException } from "hono/http-exception";
 export class TokenVerifier {
   static async verify(token: string, honoContext: Context) {
     try {
-      const { userId } = new JWTTokenService().verifyToken(token);
-      honoContext.set("userId", userId);
+      if (token) {
+        const { userId } = new JWTTokenService().verifyToken(token);
+        honoContext.set("userId", userId);
+      } else {
+        honoContext.set("userId", null);
+      }
 
       return true;
     } catch (error) {
