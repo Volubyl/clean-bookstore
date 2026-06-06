@@ -2,6 +2,7 @@
   "name": "clean-book-store-manager",
   "version": "1.0.0",
   "type": "module",
+  "license": "0BSD",
   "bin": {
     "book-store": "./dist/cli.mjs"
   },
