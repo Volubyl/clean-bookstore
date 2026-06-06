@@ -1,5 +1,5 @@
 import { SessionData } from "@/domain/value-objects/SessionData";
-import { AuthentficationError } from "./AuthentificationError";
+import { AuthentficationError } from "../errors/AuthentificationError";
 import { ITokenService } from "./ITokenService";
 import "dotenv/config";
 
