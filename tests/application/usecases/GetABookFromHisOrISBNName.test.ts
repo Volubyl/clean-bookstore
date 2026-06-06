@@ -6,10 +6,7 @@ import { FakeBookRepository } from "../infrastructure/repositories/FakeBookRepos
 import { Book } from "@/domain/entities/Book";
 import { randBook, randSlug } from "@ngneat/falso";
 import { FakeBooSellerRepository } from "../infrastructure/repositories/FakeBookSellerRepository";
-import { ISessionService } from "@/application/ISessionService";
-import { FakeSessionManager } from "../infrastructure/session/FakeSessionManager";
 import { BookSeller } from "@/domain/entities/actors/BookSeller";
-import { SessionData } from "@/domain/value-objects/SessionData";
 import assert from "node:assert";
 import { BookVO } from "@/application/use-cases/value-objects/outputs/BookVO";
 import { NoBookFoundError } from "@/application/errors/NoBookFoundError";
@@ -23,7 +20,6 @@ test("Get a book from it's name", { only: true }, (t) => {
   let bookRepository: IBookRepository;
   let bookSellerRepository: IBookSellerRepository;
   let accountantRepository: IAccountantRepository;
-  let sessionService: ISessionService;
   let ISBN: string;
 
   beforeEach(() => {
@@ -31,7 +27,6 @@ test("Get a book from it's name", { only: true }, (t) => {
     bookSellerRepository = new FakeBooSellerRepository();
     accountantRepository = new FakeAccountantRepository();
     bookRepository = new FakeBookRepository();
-    sessionService = new FakeSessionManager();
   });
 
   t.test("bookseller case", async () => {
@@ -62,21 +57,14 @@ test("Get a book from it's name", { only: true }, (t) => {
 
     bookSellerRepository.create(new BookSeller(crypto.randomUUID(), userId));
 
-    sessionService = new FakeSessionManager(new SessionData(userId));
-
     const useCase = new GetABookFromName(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
-    );
-
-    assert.doesNotReject(() =>
-      useCase.execute(new GetABookFromNameOrISBNVO(bookTitle)),
     );
 
     const result = await useCase.execute(
-      new GetABookFromNameOrISBNVO(bookTitle),
+      new GetABookFromNameOrISBNVO(userId, bookTitle),
     );
 
     const finalPrice = (bookPrice - discount * bookPrice) * VAT;
@@ -112,21 +100,14 @@ test("Get a book from it's name", { only: true }, (t) => {
 
     accountantRepository.create(new Accountant(crypto.randomUUID(), userId));
 
-    sessionService = new FakeSessionManager(new SessionData(userId));
-
     const useCase = new GetABookFromName(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
-    );
-
-    assert.doesNotReject(() =>
-      useCase.execute(new GetABookFromNameOrISBNVO(bookTitle)),
     );
 
     const result = await useCase.execute(
-      new GetABookFromNameOrISBNVO(bookTitle),
+      new GetABookFromNameOrISBNVO(userId, bookTitle),
     );
 
     const finalPrice = (bookPrice - discount * bookPrice) * VAT;
@@ -160,15 +141,10 @@ test("Get a book from it's name", { only: true }, (t) => {
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
-    );
-
-    assert.doesNotReject(() =>
-      useCase.execute(new GetABookFromNameOrISBNVO(bookTitle)),
     );
 
     const result = await useCase.execute(
-      new GetABookFromNameOrISBNVO(bookTitle),
+      new GetABookFromNameOrISBNVO(undefined, bookTitle),
     );
 
     const finalPrice = bookPrice * VAT;
@@ -191,11 +167,10 @@ test("Get a book from it's name", { only: true }, (t) => {
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
     );
 
     assert.rejects(
-      () => useCase.execute(new GetABookFromNameOrISBNVO("no book name")),
+      () => useCase.execute(new GetABookFromNameOrISBNVO(undefined, "no book name")),
       NoBookFoundError,
     );
   });
@@ -205,7 +180,6 @@ test("get a book from it's ISBN", (t) => {
   let bookRepository: IBookRepository;
   let bookSellerRepository: IBookSellerRepository;
   let accountantRepository: IAccountantRepository;
-  let sessionService: ISessionService;
   let ISBN: string;
 
   beforeEach(() => {
@@ -213,7 +187,6 @@ test("get a book from it's ISBN", (t) => {
     bookSellerRepository = new FakeBooSellerRepository();
     accountantRepository = new FakeAccountantRepository();
     bookRepository = new FakeBookRepository();
-    sessionService = new FakeSessionManager();
   });
   t.test("bookseller case", async () => {
     const bookPrice = 20;
@@ -243,21 +216,14 @@ test("get a book from it's ISBN", (t) => {
 
     bookSellerRepository.create(new BookSeller(crypto.randomUUID(), userId));
 
-    sessionService = new FakeSessionManager(new SessionData(userId));
-
     const useCase = new GetABookFromName(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
-    );
-
-    assert.doesNotReject(() =>
-      useCase.execute(new GetABookFromNameOrISBNVO(undefined, ISBN)),
     );
 
     const result = await useCase.execute(
-      new GetABookFromNameOrISBNVO(undefined, ISBN),
+      new GetABookFromNameOrISBNVO(userId, undefined, ISBN),
     );
 
     const finalPrice = (bookPrice - discount * bookPrice) * VAT;
@@ -293,21 +259,14 @@ test("get a book from it's ISBN", (t) => {
 
     accountantRepository.create(new Accountant(crypto.randomUUID(), userId));
 
-    sessionService = new FakeSessionManager(new SessionData(userId));
-
     const useCase = new GetABookFromName(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
-    );
-
-    assert.doesNotReject(() =>
-      useCase.execute(new GetABookFromNameOrISBNVO(undefined, ISBN)),
     );
 
     const result = await useCase.execute(
-      new GetABookFromNameOrISBNVO(undefined, ISBN),
+      new GetABookFromNameOrISBNVO(userId, undefined, ISBN),
     );
 
     const finalPrice = (bookPrice - discount * bookPrice) * VAT;
@@ -341,15 +300,10 @@ test("get a book from it's ISBN", (t) => {
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
-    );
-
-    assert.doesNotReject(() =>
-      useCase.execute(new GetABookFromNameOrISBNVO(undefined, ISBN)),
     );
 
     const result = await useCase.execute(
-      new GetABookFromNameOrISBNVO(undefined, ISBN),
+      new GetABookFromNameOrISBNVO(undefined, undefined, ISBN),
     );
 
     const finalPrice = bookPrice * VAT;
@@ -372,11 +326,10 @@ test("get a book from it's ISBN", (t) => {
       bookRepository,
       bookSellerRepository,
       accountantRepository,
-      sessionService,
     );
 
     assert.rejects(
-      () => useCase.execute(new GetABookFromNameOrISBNVO(undefined, ISBN)),
+      () => useCase.execute(new GetABookFromNameOrISBNVO(undefined, undefined, ISBN)),
       NoBookFoundError,
     );
   });

@@ -5,17 +5,15 @@ import { randBook, randText } from "@ngneat/falso";
 import { RegisterABook } from "@/application/use-cases/RegisterABook";
 import { CanNotCreateBookError } from "@/domain/errors/CanNotCreateBookError";
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
-import { ISessionService } from "@/application/ISessionService";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
 import { FakeBooSellerRepository } from "../infrastructure/repositories/FakeBookSellerRepository";
-import { FakeSessionManager } from "../infrastructure/session/FakeSessionManager";
 import { BookSeller } from "@/domain/entities/actors/BookSeller";
 import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
+import { CreateABookVO } from "@/application/use-cases/value-objects/inputs/CreateABookVO";
 
 describe("Register a book", () => {
   let bookRepo: IBookRepository;
   let bookSellerRepository: IBookSellerRepository;
-  let sessionService: ISessionService;
 
   const bookSellerId = crypto.randomUUID();
   const userId = crypto.randomUUID();
@@ -26,23 +24,15 @@ describe("Register a book", () => {
     const bookSellers = new Map();
     bookSellers.set(bookSellerId, new BookSeller(bookSellerId, userId));
     bookSellerRepository = new FakeBooSellerRepository(bookSellers);
-
-    sessionService = new FakeSessionManager({ userId });
   });
   it("should create a book", async () => {
     const title = randBook().title;
 
     assert.doesNotReject(
       async () =>
-        await new RegisterABook(
-          bookRepo,
-          bookSellerRepository,
-          sessionService,
-        ).execute({
-          ISBN: randText(),
-          priceExcludingTax: 20,
-          title: title,
-        }),
+        await new RegisterABook(bookRepo, bookSellerRepository).execute(
+          new CreateABookVO(title, userId, randText(), 20),
+        ),
     );
   });
 
@@ -51,15 +41,9 @@ describe("Register a book", () => {
 
     assert.rejects(
       async () =>
-        await new RegisterABook(
-          bookRepo,
-          bookSellerRepository,
-          sessionService,
-        ).execute({
-          ISBN: randText(),
-          priceExcludingTax: 20,
-          title: "",
-        }),
+        await new RegisterABook(bookRepo, bookSellerRepository).execute(
+          new CreateABookVO("", userId, randText(), 20),
+        ),
       CanNotCreateBookError,
     );
   });
@@ -67,19 +51,11 @@ describe("Register a book", () => {
   it("should not create a book - not authorize to perform action", async () => {
     const bookRepo = new FakeBookRepository();
 
-    sessionService = new FakeSessionManager({ userId: "fake-id" });
-
     assert.rejects(
       async () =>
-        await new RegisterABook(
-          bookRepo,
-          bookSellerRepository,
-          sessionService,
-        ).execute({
-          ISBN: randText(),
-          priceExcludingTax: 20,
-          title: randBook().title,
-        }),
+        await new RegisterABook(bookRepo, bookSellerRepository).execute(
+          new CreateABookVO(randBook().title, "fake-id", randText(), 20),
+        ),
       NotAllowedToPermformActionError,
     );
   });

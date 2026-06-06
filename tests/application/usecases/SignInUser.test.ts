@@ -1,9 +1,7 @@
 import test from "node:test";
 import { FakeUserRepository } from "../infrastructure/repositories/FakeUserRepository";
-import { FakeSessionManager } from "../infrastructure/session/FakeSessionManager";
 import { FakePasswordHasher } from "../infrastructure/cryptography/FakePasswordHasher";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
-import { ISessionService } from "@/application/ISessionService";
 import { ICryptographyService } from "@/application/ICryptographyService";
 import { User } from "@/domain/entities/User";
 import { randEmail } from "@ngneat/falso";
@@ -12,15 +10,17 @@ import { SignInUser } from "@/application/use-cases/SignInUser";
 import { SignInUserVO } from "@/domain/value-objects/SignInUserVO";
 import { UserDoesNotExistError } from "@/application/errors/UserDoesNotExistError";
 import { PasswordDoesNotMatchError } from "@/application/errors/PasswordDoesNotMatchError";
+import { ITokenService } from "@/infrastructure/authentification/ITokenService";
+import { FakeTokenService } from "../infrastructure/cryptography/FakeTokenService";
 
 test("Sign in user", (t) => {
   let userRepository: IUserRepository;
-  let sessionService: ISessionService;
+  let tokenService: ITokenService;
   let passwordHasher: ICryptographyService;
 
   test.before(() => {
     userRepository = new FakeUserRepository();
-    sessionService = new FakeSessionManager();
+    tokenService = new FakeTokenService();
     passwordHasher = new FakePasswordHasher();
   });
   t.test("should sign in the user", async () => {
@@ -32,7 +32,7 @@ test("Sign in user", (t) => {
 
     const useCase = new SignInUser(
       userRepository,
-      sessionService,
+      tokenService,
       passwordHasher,
     );
 
@@ -46,7 +46,7 @@ test("Sign in user", (t) => {
 
       const useCase = new SignInUser(
         userRepository,
-        sessionService,
+        tokenService,
         passwordHasher,
       );
 
@@ -67,7 +67,7 @@ test("Sign in user", (t) => {
 
         const useCase = new SignInUser(
           userRepository,
-          sessionService,
+          tokenService,
           passwordHasher,
         );
 
