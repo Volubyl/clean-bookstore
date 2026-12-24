@@ -296,9 +296,9 @@ classDiagram
     }
 
     class BookStatus <<enumeration>> {
-        Registered
-        AvailableForSale
-        Withdrawn
+        REGISTERED
+        AVAILABLEFORSALE
+        WITHDRAWN
     }
 
     class AvailableForSaleState {}
