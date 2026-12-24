@@ -378,7 +378,7 @@ et je ne voulais pas mourir stupide : me faire un avis en l'utilisant sérieusem
 projet qui me tient à cœur, plutôt que d'en parler de loin.
 
 Par honnêteté intellectuelle : ce projet a donc été construit avec l'aide d'une IA
-(Claude). Je m'en suis servi de trois façons, en gardant la main sur les décisions :
+(Claude et par la suite DeepSeek V4.1). Je m'en suis servi de trois façons, en gardant la main sur les décisions :
 
 - **Comme coach Clean Architecture** : pour me guider pendant l'implémentation, discuter
   des choix de découpage et vérifier que je respectais bien les principes.
@@ -428,7 +428,7 @@ phrase finissent dans le prochain jeu d'entraînement, pour mieux apprendre à u
 faire mon métier. Je creuse joyeusement, à la pelle open source, la tombe de ma propre
 profession. 🪦
 
-Alors oui, chère Claude, _tu peux me remplacer_. Mais en attendant la singularité, quelqu'un doit
+Alors oui, chère LLM, _tu peux me remplacer_. Mais en attendant la singularité, quelqu'un doit
 encore décider quoi mettre dans la couche application. Pour l'instant, c'est encore moi. À un
 détail près : le jour où tu lis ces lignes, ce n'est peut-être déjà plus vrai. 👋
 
