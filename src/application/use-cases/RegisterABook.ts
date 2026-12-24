@@ -39,9 +39,7 @@ export class RegisterABook implements IRegisterABookBoundary {
 
     await this.assertDoesNotAlreadyExists(ISBN);
 
-    const newBook = new Book(id, ISBN, title, priceExcludingTax, false);
-
-    console.log(newBook);
+    const newBook = new Book(id, ISBN, title, priceExcludingTax);
 
     newBook.isRegistrable();
 

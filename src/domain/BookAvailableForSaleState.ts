@@ -1,12 +1,12 @@
 import { BookState } from "./enum/BookState";
-import { BookStateTransitionNotAllowedError } from "./errors/BookStateTransitionNotAllowedError";
 import { IBookState } from "./IBookState";
 import { BookWithdrawnState } from "./BookWithdrawnState";
+import { BookAlreadyAvailableForSaleError } from "./errors/BookAlreadyAvailableForSaleError";
 
 export class BookAvailableForSaleState implements IBookState {
   public readonly status = BookState.AVAILABLEFORSALE;
   markAvailableForSale(): IBookState {
-    throw new BookStateTransitionNotAllowedError(this.status, this.status);
+    throw new BookAlreadyAvailableForSaleError("888");
   }
   markWithdrawn(): IBookState {
     return new BookWithdrawnState();

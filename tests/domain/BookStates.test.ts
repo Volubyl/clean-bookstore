@@ -7,6 +7,7 @@ import { BookRegisteredState } from "@/domain/BookRegisteredState";
 import { BookAvailableForSaleState } from "@/domain/BookAvailableForSaleState";
 import { BookWithdrawnState } from "@/domain/BookWithdrawnState";
 import { BookStateTransitionNotAllowedError } from "@/domain/errors/BookStateTransitionNotAllowedError";
+import { BookAlreadyAvailableForSaleError } from "@/domain/errors/BookAlreadyAvailableForSaleError";
 
 type Action = "markAvailableForSale" | "markWithdrawn";
 
@@ -85,7 +86,7 @@ const forbiddenTransitions: Array<{
     label: "AvailableForSale -> AvailableForSale",
     state: new BookAvailableForSaleState(),
     action: "markAvailableForSale",
-    expectedError: BookStateTransitionNotAllowedError,
+    expectedError: BookAlreadyAvailableForSaleError,
   },
   {
     label: "Withdrawn -> Withdrawn",

@@ -6,6 +6,8 @@ import { randBook, randUuid } from "@ngneat/falso";
 import { BookAlreadyAvailableForSaleError } from "@/domain/errors/BookAlreadyAvailableForSaleError";
 import { buildOne } from "../../helpers/test-factories/FakeBook";
 import { Book } from "@/domain/entities/Book";
+import { BookAvailableForSaleState } from "@/domain/BookAvailableForSaleState";
+import { BookState } from "@/domain/enum/BookState";
 
 describe("MarkBookAvailableForSale", () => {
   it("should mark a book has availableForSale", async () => {
@@ -27,7 +29,7 @@ describe("MarkBookAvailableForSale", () => {
 
     const storedBook = await bookRepo.findById(bookId);
 
-    assert.strictEqual((storedBook as Book).isAvailableForSale, true);
+    assert.strictEqual((storedBook as Book).status, BookState.AVAILABLEFORSALE);
   });
 
   it("should not be able to mark a book as ready for sale if it is already ready for sale ", async () => {
@@ -39,12 +41,12 @@ describe("MarkBookAvailableForSale", () => {
     const newBook = buildOne({
       title,
       id: bookId,
-      isAvailableForSale: true,
+      state: new BookAvailableForSaleState(),
     });
 
     await bookRepo.create(newBook);
 
-    assert.rejects(async () => {
+    await assert.rejects(async () => {
       await new MarkBookAvailableForSale(bookRepo).execute({
         title,
       });

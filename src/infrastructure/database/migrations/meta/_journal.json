@@ -50,6 +50,13 @@
       "when": 1780130639645,
       "tag": "0006_colossal_hannibal_king",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798134295548,
+      "tag": "0007_bizarre_marvel_zombies",
+      "breakpoints": true
     }
   ]
 }
