@@ -90,7 +90,7 @@ Le fichier `.env` contient deux variables :
 | Variable       | Rôle                                                      |
 | -------------- | --------------------------------------------------------- |
 | `DB_FILE_NAME` | URL libsql/SQLite de la base (valeur d'exemple fournie)   |
-| `TOKEN_SECRET` | secret utilisé pour signer les jetons JWT (**à remplir**)  |
+| `TOKEN_SECRET` | secret utilisé pour signer les jetons JWT (**à remplir**) |
 
 ### Lancer l'application
 
@@ -223,9 +223,6 @@ flowchart LR
   les besoins (souvent des interfaces) que les autres couches implémentent. L'état des
   objets métier vit ici ; leur persistance est déléguée à l'infrastructure.
 
-Un **use case** est une opération qui modifie l'état du logiciel : il orchestre le métier,
-applique les règles métier et manipule les objets métier.
-
 #### Comment les couches interagissent
 
 ```mermaid
@@ -302,6 +299,27 @@ Deux value objects ayant les mêmes valeurs sont interchangeables (un prix de 12
 n'importe quel autre prix de 12,50 €). Dans ce projet, on les utilise notamment pour les
 entrées et sorties des use cases (`src/application/use-cases/value-objects/`), afin de
 transporter des données proprement, sans logique cachée.
+
+### Qu'est-ce qu'un use case (cas d'usage) ?
+
+Un **use case** est une opération qui modifie l'état du logiciel : il orchestre le métier,
+applique les règles métier et manipule les objets métier.
+
+### Qu'est-ce qu'une boundary ?
+
+En Clean Architecture comme en DDD, une **boundary** (littéralement « frontière ») est
+l'interface qui sépare un cas d'usage du monde extérieur. C'est le **port d'entrée** du use
+case : elle dit ce qu'il sait faire, pas comment il le fait. Ici, chaque boundary expose un
+contrat minimal, en général une unique méthode `execute(request): Promise<output>`.
+
+Dans ce projet, elles vivent dans `src/application/use-cases/boundaries/`
+(`I*Boundary`). Un use case l'implémente (par exemple
+`SignInUser implements ISignInUserBoundary`), tandis que le CLI et l'API ne connaissent que
+l'interface, jamais la classe concrète : celle-ci est injectée au point d'assemblage. La
+boundary est donc ce qui permet de brancher plusieurs entrées sur le même cœur métier, de
+tester un use case contre des fakes, et de laisser le compilateur signaler un câblage
+incorrect. À ne pas confondre avec un _bounded context_ : ici, la boundary est le contrat
+d'un cas d'usage, pas une frontière entre deux modèles métier.
 
 ## Les complexités que j'ai ressenties
 
