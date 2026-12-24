@@ -1,7 +1,7 @@
 import { ISessionService } from "@/application/ISessionService";
 import { IRegisterABookBoundary } from "@/application/use-cases/boundaries/IRegisterABookBoundary";
 import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
-import { ITokenService } from "@/infrastructure/authentification/ITokenService";
+import { ITokenService } from "@/application/ITokenService";
 import { Command } from "commander";
 
 export class RegisterABookCliCommand {

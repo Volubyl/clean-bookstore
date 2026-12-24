@@ -6,7 +6,7 @@ import { FakeUserRepository } from "../infrastructure/repositories/FakeUserRepos
 import { CreateAUser } from "@/application/use-cases/CreateAUser";
 import { FakePasswordHasher } from "../infrastructure/cryptography/FakePasswordHasher";
 import { CreateAUserVO } from "@/domain/value-objects/CreateAUserVO";
-import { InvalidEmailError } from "@/application/errors/InvalidEmailError";
+import { InvalidEmailError } from "@/domain/errors/InvalidEmailError";
 import { User } from "@/domain/entities/User";
 import { UserWithSameEmailAlreadyExistsError } from "@/application/errors/UserWithSameEmailAlreadyExistsError";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";

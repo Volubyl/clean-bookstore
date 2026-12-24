@@ -1,6 +1,6 @@
 import { SessionData } from "@/domain/value-objects/SessionData";
 import { AuthentficationError } from "../errors/AuthentificationError";
-import { ITokenService } from "./ITokenService";
+import { ITokenService } from "../../application/ITokenService";
 import "dotenv/config";
 
 import jwt from "jsonwebtoken";

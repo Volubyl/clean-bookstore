@@ -1,4 +1,4 @@
-import { InvalidEmailError } from "@/application/errors/InvalidEmailError";
+import { InvalidEmailError } from "@/domain/errors/InvalidEmailError";
 import { IEntity } from "./IEntity";
 
 export class User implements IEntity {

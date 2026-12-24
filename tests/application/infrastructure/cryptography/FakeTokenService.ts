@@ -1,5 +1,5 @@
 import { SessionData } from "@/domain/value-objects/SessionData";
-import { ITokenService } from "@/infrastructure/authentification/ITokenService";
+import { ITokenService } from "@/application/ITokenService";
 
 export class FakeTokenService implements ITokenService {
   constructor(private sessionData: SessionData | void = undefined) {}

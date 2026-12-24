@@ -4,7 +4,7 @@ import { IUserRepository } from "@/domain/repositories/IUserRepository";
 import { UserDoesNotExistError } from "../errors/UserDoesNotExistError";
 import { ICryptographyService } from "../ICryptographyService";
 import { PasswordDoesNotMatchError } from "../errors/PasswordDoesNotMatchError";
-import { ITokenService } from "@/infrastructure/authentification/ITokenService";
+import { ITokenService } from "@/application/ITokenService";
 
 export class SignInUser implements ISignInUserBoundary {
   constructor(

@@ -10,7 +10,7 @@ import { SignInUser } from "@/application/use-cases/SignInUser";
 import { SignInUserVO } from "@/domain/value-objects/SignInUserVO";
 import { UserDoesNotExistError } from "@/application/errors/UserDoesNotExistError";
 import { PasswordDoesNotMatchError } from "@/application/errors/PasswordDoesNotMatchError";
-import { ITokenService } from "@/infrastructure/authentification/ITokenService";
+import { ITokenService } from "@/application/ITokenService";
 import { FakeTokenService } from "../infrastructure/cryptography/FakeTokenService";
 
 test("Sign in user", (t) => {
