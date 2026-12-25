@@ -9,6 +9,7 @@ import { FakeBooSellerRepository } from "../infrastructure/repositories/FakeBook
 import { BookSeller } from "@/domain/entities/actors/BookSeller";
 import { Book } from "@/domain/entities/Book";
 import { BookState } from "@/domain/enum/BookState";
+import { BookTransition } from "@/domain/enum/BookTransition";
 import { BookRegisteredState } from "@/domain/BookRegisteredState";
 import { BookAvailableForSaleState } from "@/domain/BookAvailableForSaleState";
 import { BookWithdrawnState } from "@/domain/BookWithdrawnState";
@@ -16,6 +17,7 @@ import { IBookRepository } from "@/domain/repositories/IBookRepository";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
 import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
 import { NoBookFoundError } from "@/application/errors/NoBookFoundError";
+import { BookTransitionNotAllowedError } from "@/application/errors/BookTransitionNotAllowedError";
 import { BookAlreadyAvailableForSaleError } from "@/domain/errors/BookAlreadyAvailableForSaleError";
 import { BookStateTransitionNotAllowedError } from "@/domain/errors/BookStateTransitionNotAllowedError";
 import { buildOne } from "../../helpers/test-factories/FakeBook";
@@ -44,7 +46,11 @@ describe("UpdateBookState", () => {
 
       await assert.rejects(
         useCase.execute(
-          new UpdateBookStateVO("", ISBN, BookState.AVAILABLEFORSALE),
+          new UpdateBookStateVO(
+            "",
+            ISBN,
+            BookTransition.MAKE_AVAILABLE_FOR_SALE,
+          ),
         ),
         NotAllowedToPermformActionError,
       );
@@ -58,7 +64,7 @@ describe("UpdateBookState", () => {
           new UpdateBookStateVO(
             crypto.randomUUID(),
             ISBN,
-            BookState.AVAILABLEFORSALE,
+            BookTransition.MAKE_AVAILABLE_FOR_SALE,
           ),
         ),
         NotAllowedToPermformActionError,
@@ -72,7 +78,11 @@ describe("UpdateBookState", () => {
 
       await assert.rejects(
         useCase.execute(
-          new UpdateBookStateVO(userId, "", BookState.AVAILABLEFORSALE),
+          new UpdateBookStateVO(
+            userId,
+            "",
+            BookTransition.MAKE_AVAILABLE_FOR_SALE,
+          ),
         ),
         NoBookFoundError,
       );
@@ -83,7 +93,11 @@ describe("UpdateBookState", () => {
 
       await assert.rejects(
         useCase.execute(
-          new UpdateBookStateVO(userId, randSlug(), BookState.AVAILABLEFORSALE),
+          new UpdateBookStateVO(
+            userId,
+            randSlug(),
+            BookTransition.MAKE_AVAILABLE_FOR_SALE,
+          ),
         ),
         NoBookFoundError,
       );
@@ -105,7 +119,11 @@ describe("UpdateBookState", () => {
       const useCase = new UpdateBookState(bookSellerRepository, bookRepository);
 
       await useCase.execute(
-        new UpdateBookStateVO(userId, ISBN, BookState.AVAILABLEFORSALE),
+        new UpdateBookStateVO(
+          userId,
+          ISBN,
+          BookTransition.MAKE_AVAILABLE_FOR_SALE,
+        ),
       );
 
       const storedBook = (await bookRepository.findById(bookId)) as Book;
@@ -127,7 +145,7 @@ describe("UpdateBookState", () => {
       const useCase = new UpdateBookState(bookSellerRepository, bookRepository);
 
       await useCase.execute(
-        new UpdateBookStateVO(userId, ISBN, BookState.WITHDRAWN),
+        new UpdateBookStateVO(userId, ISBN, BookTransition.WITHDRAW),
       );
 
       const storedBook = (await bookRepository.findById(bookId)) as Book;
@@ -149,7 +167,11 @@ describe("UpdateBookState", () => {
       const useCase = new UpdateBookState(bookSellerRepository, bookRepository);
 
       await useCase.execute(
-        new UpdateBookStateVO(userId, ISBN, BookState.AVAILABLEFORSALE),
+        new UpdateBookStateVO(
+          userId,
+          ISBN,
+          BookTransition.MAKE_AVAILABLE_FOR_SALE,
+        ),
       );
 
       const storedBook = (await bookRepository.findById(bookId)) as Book;
@@ -174,7 +196,11 @@ describe("UpdateBookState", () => {
       const useCase = new UpdateBookState(bookSellerRepository, bookRepository);
 
       const result = await useCase.execute(
-        new UpdateBookStateVO(userId, ISBN, BookState.AVAILABLEFORSALE),
+        new UpdateBookStateVO(
+          userId,
+          ISBN,
+          BookTransition.MAKE_AVAILABLE_FOR_SALE,
+        ),
       );
 
       assert.deepEqual(
@@ -182,12 +208,12 @@ describe("UpdateBookState", () => {
         new BookVO(title, 1.2 * priceExcludingTax, ISBN),
       );
     });
+  });
 
-    it("should keep the current state when the target state is not a transition (REGISTERED)", async () => {
-      const bookId = crypto.randomUUID();
-
+  describe("when the state transition is not allowed", () => {
+    it("should throw BookTransitionNotAllowedError when the transition is unknown", async () => {
       const book = buildOne({
-        id: bookId,
+        id: crypto.randomUUID(),
         ISBN,
         state: new BookRegisteredState(),
       });
@@ -196,17 +222,14 @@ describe("UpdateBookState", () => {
 
       const useCase = new UpdateBookState(bookSellerRepository, bookRepository);
 
-      await useCase.execute(
-        new UpdateBookStateVO(userId, ISBN, BookState.REGISTERED),
+      await assert.rejects(
+        useCase.execute(
+          new UpdateBookStateVO(userId, ISBN, "REGISTERED" as BookTransition),
+        ),
+        BookTransitionNotAllowedError,
       );
-
-      const storedBook = (await bookRepository.findById(bookId)) as Book;
-
-      assert.strictEqual(storedBook.status, BookState.REGISTERED);
     });
-  });
 
-  describe("when the state transition is not allowed", () => {
     it("should throw BookStateTransitionNotAllowedError when withdrawing a registered book", async () => {
       const book = buildOne({
         id: crypto.randomUUID(),
@@ -220,7 +243,7 @@ describe("UpdateBookState", () => {
 
       await assert.rejects(
         useCase.execute(
-          new UpdateBookStateVO(userId, ISBN, BookState.WITHDRAWN),
+          new UpdateBookStateVO(userId, ISBN, BookTransition.WITHDRAW),
         ),
         BookStateTransitionNotAllowedError,
       );
@@ -239,7 +262,11 @@ describe("UpdateBookState", () => {
 
       await assert.rejects(
         useCase.execute(
-          new UpdateBookStateVO(userId, ISBN, BookState.AVAILABLEFORSALE),
+          new UpdateBookStateVO(
+            userId,
+            ISBN,
+            BookTransition.MAKE_AVAILABLE_FOR_SALE,
+          ),
         ),
         BookAlreadyAvailableForSaleError,
       );
@@ -258,7 +285,7 @@ describe("UpdateBookState", () => {
 
       await assert.rejects(
         useCase.execute(
-          new UpdateBookStateVO(userId, ISBN, BookState.WITHDRAWN),
+          new UpdateBookStateVO(userId, ISBN, BookTransition.WITHDRAW),
         ),
         BookStateTransitionNotAllowedError,
       );

@@ -111,6 +111,7 @@ Une fois l'API lancée, la documentation OpenAPI est disponible sur
 | `bookseller:create`     | Crée un·e libraire                         | `npm run dev:cli -- bookseller:create alice@coop.fr`            |
 | `book:create`           | Enregistre un livre (nom, prix HTVA, ISBN) | `npm run dev:cli -- book:create "Germinal" 12.50 9782070413119` |
 | `book:available`        | Rend un livre disponible à la vente        | `npm run dev:cli -- book:available "Germinal"`                  |
+| `book:update-status`    | Fait évoluer l'état d'un livre via une transition (`make-available` ou `withdraw`) | `npm run dev:cli -- book:update-status 9782070413119 withdraw` |
 | `book:get-informations` | Affiche les infos d'un livre (prix, etc.)  | `npm run dev:cli -- book:get-informations --title "Germinal"`   |
 
 > Astuce : `npm run dev:cli -- --help` liste toutes les commandes.

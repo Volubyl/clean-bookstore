@@ -1,6 +1,6 @@
 # A001 — Modification de l'état d'un livre
 
-### Specification
+## Specification
 
 | Élément    | Valeur                                                                    |
 | ---------- | ------------------------------------------------------------------------- |

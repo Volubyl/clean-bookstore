@@ -6,9 +6,9 @@ import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPer
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
 import { NoBookFoundError } from "../errors/NoBookFoundError";
 import { Book } from "@/domain/entities/Book";
-import { BookState } from "@/domain/enum/BookState";
+import { BookTransition } from "@/domain/enum/BookTransition";
 import { PriceCalculator } from "@/domain/services/PriceCalculator";
-import { BookStateNotAllowedError } from "../errors/BookStateNotAllowedError";
+import { BookTransitionNotAllowedError } from "../errors/BookTransitionNotAllowedError";
 
 export class UpdateBookState implements IUpdateBookState {
   constructor(
@@ -20,9 +20,6 @@ export class UpdateBookState implements IUpdateBookState {
       throw new NotAllowedToPermformActionError();
     }
 
-    if (!Object.values(BookState).includes(request.targetState)) {
-      throw new BookStateNotAllowedError(request.targetState);
-    }
     const possibleBookSeller = await this.bookSellerRepository.findByUserId(
       request.userId,
     );
@@ -42,20 +39,21 @@ export class UpdateBookState implements IUpdateBookState {
 
     let updateBook: Book;
 
-    switch (request.targetState) {
-      case BookState.AVAILABLEFORSALE:
+    switch (request.transition) {
+      case BookTransition.MAKE_AVAILABLE_FOR_SALE:
         updateBook = book.markAsAvailableForSale();
-
-        this.bookRepository.update(updateBook);
         break;
 
-      case BookState.WITHDRAWN:
+      case BookTransition.WITHDRAW:
         updateBook = book.markWithdrawn();
-        this.bookRepository.update(updateBook);
+        break;
 
       default:
-        break;
+        // inatteignable si le type est respecté ; réponse explicite sinon
+        throw new BookTransitionNotAllowedError(request.transition);
     }
+
+    await this.bookRepository.update(updateBook);
 
     return new BookVO(
       book.title,

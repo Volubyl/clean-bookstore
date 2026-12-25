@@ -1,9 +1,9 @@
-import { BookState } from "@/domain/enum/BookState";
+import { BookTransition } from "@/domain/enum/BookTransition";
 
 export class UpdateBookStateVO {
   constructor(
     public readonly userId: string,
     public readonly ISBN: string,
-    public readonly targetState: BookState,
+    public readonly transition: BookTransition,
   ) {}
 }

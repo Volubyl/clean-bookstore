@@ -48,5 +48,6 @@ export default defineConfig([
   globalIgnores([
     "src/infrastructure/database/migrations/*",
     "package-lock.json",
+    "dist/*",
   ]),
 ]);
