@@ -42,6 +42,14 @@ export default defineConfig([
           ignoreRestSiblings: true,
         },
       ],
+      // Console calls are forbidden everywhere EXCEPT in the presentation layer
+      "no-console": "error",
+    },
+  },
+  {
+    files: ["src/presentation/**/*.{js,mjs,cjs,ts,mts,cts}"],
+    rules: {
+      "no-console": "off",
     },
   },
 
