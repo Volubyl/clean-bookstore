@@ -8,6 +8,7 @@ import { NoBookFoundError } from "../errors/NoBookFoundError";
 import { Book } from "@/domain/entities/Book";
 import { BookState } from "@/domain/enum/BookState";
 import { PriceCalculator } from "@/domain/services/PriceCalculator";
+import { BookStateNotAllowedError } from "../errors/BookStateNotAllowedError";
 
 export class UpdateBookState implements IUpdateBookState {
   constructor(
@@ -17,6 +18,10 @@ export class UpdateBookState implements IUpdateBookState {
   async execute(request: UpdateBookStateVO): Promise<BookVO> {
     if (!request.userId) {
       throw new NotAllowedToPermformActionError();
+    }
+
+    if (!Object.values(BookState).includes(request.targetState)) {
+      throw new BookStateNotAllowedError(request.targetState);
     }
     const possibleBookSeller = await this.bookSellerRepository.findByUserId(
       request.userId,

@@ -11,7 +11,7 @@ import { BookSellerMapper } from "@/infrastructure/mappers/bookseller.mapper";
 import { BookSellerRepository } from "@/infrastructure/repositories/BookSellerRepository";
 import { SignInUser } from "@/application/use-cases/SignInUser";
 import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
-import { GetABookFromName } from "@/application/use-cases/GetABookFromName";
+import { GetABookFromNameOrISBN } from "@/application/use-cases/GetABookFromNameOrISBN";
 import { AccountantMapper } from "@/infrastructure/mappers/accountant.mapper";
 import { AccountantRespository } from "@/infrastructure/repositories/AccountantRepository";
 import { AppEnv } from "./definititions";
@@ -68,7 +68,7 @@ const signInUserUseCase = new SignInUser(
   passwordHasher,
 );
 
-const getBookInformationsUseCase = new GetABookFromName(
+const getBookInformationsUseCase = new GetABookFromNameOrISBN(
   bookrepository,
   bookSellerRepository,
   accountantRepository,

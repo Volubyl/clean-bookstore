@@ -2,12 +2,12 @@ import { Command } from "commander";
 
 import Table from "cli-table3";
 import { GetABookFromNameOrISBNVO } from "@/application/use-cases/value-objects/inputs/GetABookFromNameOrISBNVO";
-import { IGetABookFromName } from "@/application/use-cases/boundaries/IGetABookFromNameBoundary";
+import { IGetABookFromNameOrISBN } from "@/application/use-cases/boundaries/IGetABookFromNameOrISBNBoundary";
 
 export class GetBookInformationsCLICommand {
   constructor(
     private readonly program: Command,
-    private readonly command: IGetABookFromName,
+    private readonly command: IGetABookFromNameOrISBN,
   ) {}
 
   register(): void {

@@ -21,10 +21,12 @@ import { UserSignInCLICommand } from "./commands/userSignIn.command";
 import { SignInUser } from "@/application/use-cases/SignInUser";
 import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
 import { GetBookInformationsCLICommand } from "./commands/getBookInformations.command";
-import { GetABookFromName } from "@/application/use-cases/GetABookFromName";
+import { GetABookFromNameOrISBN } from "@/application/use-cases/GetABookFromNameOrISBN";
 import { AccountantMapper } from "@/infrastructure/mappers/accountant.mapper";
 import { AccountantRespository } from "@/infrastructure/repositories/AccountantRepository";
 import { LocalSessionService } from "@/infrastructure/session/LocalSessionManagerService";
+import { UpdateBookStateCLICommand } from "./commands/updateBookState.command";
+import { UpdateBookState } from "@/application/use-cases/UpdateBookState";
 
 const program = new Command();
 
@@ -93,10 +95,15 @@ const signInUserUseCase = new SignInUser(
   passwordHasher,
 );
 
-const getBookInformationsUseCase = new GetABookFromName(
+const getBookInformationsUseCase = new GetABookFromNameOrISBN(
   bookrepository,
   bookSellerRepository,
   accountantRepository,
+);
+
+const updateBooStateUseCase = new UpdateBookState(
+  bookSellerRepository,
+  bookrepository,
 );
 
 const localSessionService = new LocalSessionService();
@@ -144,6 +151,13 @@ new UserSignInCLICommand(
 new GetBookInformationsCLICommand(
   program,
   getBookInformationsUseCase,
+).register();
+
+new UpdateBookStateCLICommand(
+  program,
+  updateBooStateUseCase,
+  localSessionService,
+  tokenService,
 ).register();
 
 program.parse(process.argv);
