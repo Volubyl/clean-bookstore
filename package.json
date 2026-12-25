@@ -46,7 +46,7 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
     "format": "npx prettier . --write",
-    "test": "node --import tsx --test tests/**/*.test.ts",
+    "test": "node --import tsx --test 'tests/**/*.test.ts'",
     "lint": "eslint .",
     "db:migrate:generate": "drizzle-kit generate --config=src/infrastructure/database/config.ts",
     "db:migrate:apply": "drizzle-kit migrate --config=src/infrastructure/database/config.ts"

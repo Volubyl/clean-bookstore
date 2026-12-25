@@ -39,6 +39,18 @@ export class BookRepository implements IBookRepository {
     }
     return this.mapper.toDomainObject(row[0]);
   }
+  async findByISBN(ISBN: string): Promise<Book | void> {
+    const row = await client
+      .select()
+      .from(booksTable)
+      .where(eq(booksTable.ISBN, ISBN))
+      .limit(1);
+
+    if (row.length === 0) {
+      return;
+    }
+    return this.mapper.toDomainObject(row[0]);
+  }
   async update(book: Book): Promise<void> {
     await client
       .update(booksTable)

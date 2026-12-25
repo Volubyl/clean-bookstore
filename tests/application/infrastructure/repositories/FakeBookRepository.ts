@@ -19,6 +19,14 @@ export class FakeBookRepository implements IBookRepository {
     }
     return;
   }
+  async findByISBN(ISBN: string): Promise<Book | void> {
+    for (const book of this.books.values()) {
+      if (book.ISBN === ISBN) {
+        return book;
+      }
+    }
+    return;
+  }
   async findById(id: string): Promise<Book | void> {
     return this.books.get(id);
   }
