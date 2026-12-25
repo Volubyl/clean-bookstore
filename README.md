@@ -302,6 +302,31 @@ n'importe quel autre prix de 12,50 €). Dans ce projet, on les utilise notammen
 entrées et sorties des use cases (`src/application/use-cases/value-objects/`), afin de
 transporter des données proprement, sans logique cachée.
 
+### Pourquoi tant d'immutabilité ?
+
+L'immutabilité, c'est de la **tranquillité**. Un objet immuable ne se modifie jamais après
+sa création : nul besoin de surveiller ce qui pourrait le changer à ton insu. Le code se lit
+alors simplement, comme un « entrée → résultat », et personne ne peut altérer tes données.
+
+Dans un programme où tout est mutable, n'importe quelle portion de code peut modifier ton
+objet sans que tu t'en aperçoives : le « qui a modifié mon champ ? » peut coûter des heures.
+Avec l'immutabilité, une valeur erronée ne peut résulter que d'un remplacement explicite,
+jamais d'une altération silencieuse : toute une famille de bugs s'évanouit.
+
+La concurrence en profite aussi : puisqu'aucune opération ne modifie un objet, plusieurs
+peuvent le lire simultanément sans interférer, et aucune synchronisation n'est nécessaire.
+
+Le fil de discussion cité dans [mes sources](#mes-sources) en livre l'argument le plus
+convaincant : même une personne très rigoureuse modifie des données par inadvertance, bien
+plus souvent qu'elle ne le pense. L'immutabilité transforme ces erreurs silencieuses en
+erreurs de compilation impossibles à manquer. Les bonnes pratiques laissent espérer qu'on
+n'a rien cassé ; l'immutabilité en apporte la preuve.
+
+Rien n'est gratuit : l'immutabilité a un coût, et un code irréprochable s'écrit aussi avec
+des variables locales mutables. Dans ce projet, on la réserve là où elle protège le mieux —
+entités, états du `Book`, value objects — et on l'écarte là où l'état doit changer :
+repositories, entrées/sorties, contexte HTTP.
+
 ### Qu'est-ce qu'un use case (cas d'usage) ?
 
 Un **use case** est une opération qui modifie l'état du logiciel : il orchestre le métier,
@@ -322,6 +347,16 @@ boundary est donc ce qui permet de brancher plusieurs entrées sur le même cœu
 tester un use case contre des fakes, et de laisser le compilateur signaler un câblage
 incorrect. À ne pas confondre avec un _bounded context_ : ici, la boundary est le contrat
 d'un cas d'usage, pas une frontière entre deux modèles métier.
+
+## La gestion des états d'un Livre (`Book`)
+
+Dans ce logiciel, un livre peut avoir plusieurs états. Au début il est enregistré, ensuite il peut être mis à la vente et enfin il peut être retiré de la vente.
+
+Seulement, certaines transitions entre 2 états ne sont pas possibles. (ex : un livre enregistré ne peut pas être directement retiré de la vente).
+
+Ce besoin a été décrit dans [le document d'analyse A001](./analyse/A001-modification-etat-livre.md).
+
+Pour moi ce cas d'usage était surtout un bon prétexte d'implémenter le design pattern State
 
 ## Les complexités que j'ai ressenties
 
@@ -409,6 +444,8 @@ condition.
    [ici](http://seedstack.org/pdf/DDDViteFait.pdf).
 2. L'article original de Robert C. Martin sur la Clean Architecture,
    [en ligne ici](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html).
+3. Fil de discussion « Immutability is better but why? »,
+   [r/ProgrammingLanguages](https://www.reddit.com/r/ProgrammingLanguages/comments/134b775/immutability_is_better_but_why/).
 
 ## Licence
 

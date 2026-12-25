@@ -285,30 +285,32 @@ classDiagram
 
     class Book {
         +markAsAvailableForSale() Book
-        +markAsWithdrawn() Book
-        -IBookState state
+        +markWithdrawn() Book
+        +readonly IBookState state
+        +get isAvailableForSale() boolean
+        +get status() BookState
     }
 
     class IBookState <<interface>> {
-        +BookStatus status
-        +markAsAvailableForSale() IBookState
-        +markAsWithdrawn() IBookState
+        +readonly BookState status
+        +markAvailableForSale() IBookState
+        +markWithdrawn() IBookState
     }
 
-    class BookStatus <<enumeration>> {
+    class BookState <<enumeration>> {
         REGISTERED
         AVAILABLEFORSALE
         WITHDRAWN
     }
 
-    class AvailableForSaleState {}
-    class WithdrawnState {}
-    class RegisteredState {}
+    class BookAvailableForSaleState {}
+    class BookWithdrawnState {}
+    class BookRegisteredState {}
 
     Book o-- IBookState
-    IBookState <|.. AvailableForSaleState
-    IBookState <|.. WithdrawnState
-    IBookState <|.. RegisteredState
-    IBookState ..> BookStatus
+    IBookState <|.. BookAvailableForSaleState
+    IBookState <|.. BookWithdrawnState
+    IBookState <|.. BookRegisteredState
+    IBookState ..> BookState
 
 ```
