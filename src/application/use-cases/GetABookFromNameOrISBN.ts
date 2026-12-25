@@ -1,5 +1,5 @@
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
-import { IGetABookFromName } from "./boundaries/IGetABookFromNameBoundary";
+import { IGetABookFromNameOrISBN } from "./boundaries/IGetABookFromNameOrISBNBoundary";
 
 import { BookVO } from "./value-objects/outputs/BookVO";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
@@ -9,7 +9,7 @@ import { IAccountantRepository } from "@/domain/repositories/IAccountantReposito
 import { GetABookFromNameOrISBNVO } from "./value-objects/inputs/GetABookFromNameOrISBNVO";
 import { MustHaveISBNOrNameError } from "../errors/MustHaveISBNOrNameError";
 
-export class GetABookFromName implements IGetABookFromName {
+export class GetABookFromNameOrISBN implements IGetABookFromNameOrISBN {
   constructor(
     private readonly bookRepository: IBookRepository,
     private readonly bookSellerRepository: IBookSellerRepository,

@@ -3,7 +3,7 @@ import { NoBookFoundError } from "@/application/errors/NoBookFoundError";
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import { HTTPException } from "hono/http-exception";
 import { AppEnv } from "../definititions";
-import { IGetABookFromName } from "@/application/use-cases/boundaries/IGetABookFromNameBoundary";
+import { IGetABookFromNameOrISBN } from "@/application/use-cases/boundaries/IGetABookFromNameOrISBNBoundary";
 import { GetABookFromNameOrISBNVO } from "@/application/use-cases/value-objects/inputs/GetABookFromNameOrISBNVO";
 import { IRegisterABookBoundary } from "@/application/use-cases/boundaries/IRegisterABookBoundary";
 import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
@@ -13,7 +13,7 @@ import { TokenVerifier } from "../authentification/TokenVerifier";
 
 export class BooksRouteFactory {
   constructor(
-    private readonly getBookFromName: IGetABookFromName,
+    private readonly getBookFromName: IGetABookFromNameOrISBN,
     private readonly registerABook: IRegisterABookBoundary,
   ) {}
 

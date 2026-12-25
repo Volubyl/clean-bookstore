@@ -1,4 +1,4 @@
-import { GetABookFromName } from "@/application/use-cases/GetABookFromName";
+import { GetABookFromNameOrISBN } from "@/application/use-cases/GetABookFromNameOrISBN";
 import { IBookRepository } from "@/domain/repositories/IBookRepository";
 import { IBookSellerRepository } from "@/domain/repositories/IBookSellerRepositiry";
 import test, { beforeEach } from "node:test";
@@ -57,7 +57,7 @@ test("Get a book from it's name", { only: true }, (t) => {
 
     bookSellerRepository.create(new BookSeller(crypto.randomUUID(), userId));
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
@@ -100,7 +100,7 @@ test("Get a book from it's name", { only: true }, (t) => {
 
     accountantRepository.create(new Accountant(crypto.randomUUID(), userId));
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
@@ -137,7 +137,7 @@ test("Get a book from it's name", { only: true }, (t) => {
 
     bookRepository = new FakeBookRepository(books);
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
@@ -163,14 +163,17 @@ test("Get a book from it's name", { only: true }, (t) => {
 
     bookRepository = new FakeBookRepository(books);
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
     );
 
     assert.rejects(
-      () => useCase.execute(new GetABookFromNameOrISBNVO(undefined, "no book name")),
+      () =>
+        useCase.execute(
+          new GetABookFromNameOrISBNVO(undefined, "no book name"),
+        ),
       NoBookFoundError,
     );
   });
@@ -216,7 +219,7 @@ test("get a book from it's ISBN", (t) => {
 
     bookSellerRepository.create(new BookSeller(crypto.randomUUID(), userId));
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
@@ -259,7 +262,7 @@ test("get a book from it's ISBN", (t) => {
 
     accountantRepository.create(new Accountant(crypto.randomUUID(), userId));
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
@@ -296,7 +299,7 @@ test("get a book from it's ISBN", (t) => {
 
     bookRepository = new FakeBookRepository(books);
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
@@ -322,14 +325,17 @@ test("get a book from it's ISBN", (t) => {
 
     bookRepository = new FakeBookRepository(books);
 
-    const useCase = new GetABookFromName(
+    const useCase = new GetABookFromNameOrISBN(
       bookRepository,
       bookSellerRepository,
       accountantRepository,
     );
 
     assert.rejects(
-      () => useCase.execute(new GetABookFromNameOrISBNVO(undefined, undefined, ISBN)),
+      () =>
+        useCase.execute(
+          new GetABookFromNameOrISBNVO(undefined, undefined, ISBN),
+        ),
       NoBookFoundError,
     );
   });
