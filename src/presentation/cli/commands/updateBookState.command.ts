@@ -1,27 +1,10 @@
 import { ISessionService } from "@/application/ISessionService";
 import { ITokenService } from "@/application/ITokenService";
-import { BookTransitionNotAllowedError } from "@/application/errors/BookTransitionNotAllowedError";
 import { IUpdateBookState } from "@/application/use-cases/boundaries/IUpdateBookState";
 import { UpdateBookStateVO } from "@/application/use-cases/value-objects/inputs/UpdateBookStateVO";
-import { BookTransition } from "@/domain/enum/BookTransition";
 import { NotAllowedToPermformActionError } from "@/domain/errors/NotAllowedToPermformActionError";
+import { BookStateTransitionHelper } from "@/presentation/helpers/BookStateTransitionHelper";
 import { Command } from "commander";
-
-const TRANSITIONS_BY_ALIAS: Record<string, BookTransition> = {
-  "make-available": BookTransition.MAKE_AVAILABLE_FOR_SALE,
-  "make-available-for-sale": BookTransition.MAKE_AVAILABLE_FOR_SALE,
-  withdraw: BookTransition.WITHDRAW,
-};
-
-function parseTransition(value: string): BookTransition {
-  const transition = TRANSITIONS_BY_ALIAS[value.toLowerCase()];
-
-  if (!transition) {
-    throw new BookTransitionNotAllowedError(value);
-  }
-
-  return transition;
-}
 
 export class UpdateBookStateCLICommand {
   constructor(
@@ -49,7 +32,9 @@ export class UpdateBookStateCLICommand {
         }
 
         try {
-          const transition = parseTransition(transitionValue);
+          const transition = new BookStateTransitionHelper().parseTransition(
+            transitionValue,
+          );
 
           await this.command.execute(
             new UpdateBookStateVO(sessionData.userId, ISBN, transition),

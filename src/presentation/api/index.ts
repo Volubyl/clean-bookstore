@@ -12,6 +12,7 @@ import { BookSellerRepository } from "@/infrastructure/repositories/BookSellerRe
 import { SignInUser } from "@/application/use-cases/SignInUser";
 import { JWTTokenService } from "@/infrastructure/authentification/JWTTokenService";
 import { GetABookFromNameOrISBN } from "@/application/use-cases/GetABookFromNameOrISBN";
+import { UpdateBookState } from "@/application/use-cases/UpdateBookState";
 import { AccountantMapper } from "@/infrastructure/mappers/accountant.mapper";
 import { AccountantRespository } from "@/infrastructure/repositories/AccountantRepository";
 import { AppEnv } from "./definititions";
@@ -74,12 +75,18 @@ const getBookInformationsUseCase = new GetABookFromNameOrISBN(
   accountantRepository,
 );
 
+const updateBookStateUseCase = new UpdateBookState(
+  bookSellerRepository,
+  bookrepository,
+);
+
 const app = new OpenAPIHono<AppEnv>()
   .route(
     "/books",
     new BooksRouteFactory(
       getBookInformationsUseCase,
       registerABookCommand,
+      updateBookStateUseCase,
     ).create(),
   )
   .route("/users", new UserRouteFactory(signInUserUseCase).create());

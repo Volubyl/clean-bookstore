@@ -104,15 +104,15 @@ Une fois l'API lancée, la documentation OpenAPI est disponible sur
 
 ### Les commandes CLI disponibles
 
-| Commande                | Ce qu'elle fait                            | Exemple                                                         |
-| ----------------------- | ------------------------------------------ | --------------------------------------------------------------- |
-| `user:signup`           | Crée un·e utilisateur·rice                 | `npm run dev:cli -- user:signup alice@coop.fr monMotDePasse`    |
-| `user:signin`           | Se connecte (génère un jeton)              | `npm run dev:cli -- user:signin alice@coop.fr monMotDePasse`    |
-| `bookseller:create`     | Crée un·e libraire                         | `npm run dev:cli -- bookseller:create alice@coop.fr`            |
-| `book:create`           | Enregistre un livre (nom, prix HTVA, ISBN) | `npm run dev:cli -- book:create "Germinal" 12.50 9782070413119` |
-| `book:available`        | Rend un livre disponible à la vente        | `npm run dev:cli -- book:available "Germinal"`                  |
-| `book:update-status`    | Fait évoluer l'état d'un livre via une transition (`make-available` ou `withdraw`) | `npm run dev:cli -- book:update-status 9782070413119 withdraw` |
-| `book:get-informations` | Affiche les infos d'un livre (prix, etc.)  | `npm run dev:cli -- book:get-informations --title "Germinal"`   |
+| Commande                | Ce qu'elle fait                                                                    | Exemple                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `user:signup`           | Crée un·e utilisateur·rice                                                         | `npm run dev:cli -- user:signup alice@coop.fr monMotDePasse`    |
+| `user:signin`           | Se connecte (génère un jeton)                                                      | `npm run dev:cli -- user:signin alice@coop.fr monMotDePasse`    |
+| `bookseller:create`     | Crée un·e libraire                                                                 | `npm run dev:cli -- bookseller:create alice@coop.fr`            |
+| `book:create`           | Enregistre un livre (nom, prix HTVA, ISBN)                                         | `npm run dev:cli -- book:create "Germinal" 12.50 9782070413119` |
+| `book:available`        | Rend un livre disponible à la vente                                                | `npm run dev:cli -- book:available "Germinal"`                  |
+| `book:update-status`    | Fait évoluer l'état d'un livre via une transition (`make-available` ou `withdraw`) | `npm run dev:cli -- book:update-status 9782070413119 withdraw`  |
+| `book:get-informations` | Affiche les infos d'un livre (prix, etc.)                                          | `npm run dev:cli -- book:get-informations --title "Germinal"`   |
 
 > Astuce : `npm run dev:cli -- --help` liste toutes les commandes.
 
@@ -191,6 +191,7 @@ erDiagram
     Bookseller 1 to zero or more Books: recoit_les_informations_du
     Accountant 1 to zero or more Books: recoit_les_informations_du
     Customer 1 to zero or more Books : recoit_les_informations_du
+    Customer 1 to zero or more Books : met_a_jour_le_status_du
     Users 1 to 1 Accountant : est_un
     Users 1 to 1 Bookseller : est_un
 ```
