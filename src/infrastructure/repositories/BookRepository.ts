@@ -20,8 +20,6 @@ export class BookRepository implements IBookRepository {
       )
       .limit(1);
 
-    console.log(row);
-
     if (row.length === 0) {
       return;
     }

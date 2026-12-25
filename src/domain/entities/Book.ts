@@ -1,3 +1,4 @@
+import { NotAValidISBNError } from "@/application/errors/NotAValidISBNError";
 import { BookRegisteredState } from "../BookRegisteredState";
 import { BookState } from "../enum/BookState";
 import { CanNotCreateBookError } from "../errors/CanNotCreateBookError";
@@ -24,6 +25,7 @@ export class Book implements IEntity, IAvailableForSale {
     const isValid = /^(?=(?:\D*\d){10}(?:(?:\D*\d){3})?$)[\d-]+$/.test(ISBN);
 
     if (!isValid) {
+      throw new NotAValidISBNError(ISBN);
     }
   }
 
